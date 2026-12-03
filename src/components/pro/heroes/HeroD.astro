@@ -1,0 +1,88 @@
+---
+// Variant D: headline on top, then a bento of glass tiles. The big tile holds the live comandera, flat on the page.
+import { Image } from 'astro:assets';
+import Comandera from '../Comandera.astro';
+import cashlogy from '../../../assets/cashlogy.jpg';
+---
+
+<section id="top" class="hd wrap-wide" aria-labelledby="hero-title">
+  <div class="hd-head">
+    <div>
+      <span class="chip glass">✦ Software TPV · Valencia</span>
+      <h1 id="hero-title" class="mt-5 text-[clamp(2.75rem,6.6vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">Todo tu local,<br /><span class="grad">en una pantalla.</span></h1>
+    </div>
+    <div class="hd-side">
+      <p class="text-[1.15rem] leading-[1.5] text-grey">TPV, comanderas, monitor de cocina y cajones de cobro automático. Instalado y atendido por nosotros desde hace más de 15 años.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="pill !min-h-[52px] !px-[26px]" href="#demo">Pedir una demo</a>
+        <a class="pill pill-light glass !min-h-[52px] !px-[26px]" href="tel:+34633748236">📞 633 748 236</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hd-grid">
+    <article class="hd-tile hd-pos glass">
+      <div class="hd-label"><b>Pruébala ahora</b><span>Toca la carta y envía la comanda.</span></div>
+      <div class="hd-screen"><Comandera /></div>
+    </article>
+
+    <article class="hd-tile hd-kds glass" aria-hidden="true">
+      <div class="hd-label"><b>Cocina</b><span data-hd-count>3 en marcha</span></div>
+      <ul class="hd-k" data-hd-k>
+        <li><i class="bg-[#ff9f0a]">#25 · 07:12</i>2 Bravas · 1 Sepia</li>
+        <li><i class="bg-[#30d158]">#26 · 03:40</i>1 Titaina · 1 Calamar</li>
+      </ul>
+    </article>
+
+    <article class="hd-tile hd-caj">
+      <div class="hd-label"><b>Cajón de cobro</b><span>La caja cuadra sola. Desde 8 €/día.</span></div>
+      <Image src={cashlogy} alt="Cajón de cobro automático Cashlogy" widths={[400, 700]} sizes="30vw" class="hd-caj-img" loading="eager" />
+    </article>
+  </div>
+</section>
+
+<style>
+  .hd { padding-block: clamp(32px, 6vh, 64px) 80px; }
+  .hd-head { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; }
+  .hd-grid { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: auto auto; gap: 16px; margin-top: 48px; }
+  .hd-tile { position: relative; border-radius: 36px; padding: 22px; overflow: hidden; }
+  .hd-pos { grid-row: span 2; display: flex; flex-direction: column; gap: 16px; }
+  .hd-label { display: flex; flex-direction: column; } .hd-label b { font-size: 20px; letter-spacing: -0.02em; } .hd-label span { color: var(--color-grey); font-size: 15px; }
+  .hd-screen { border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 21, 26, 0.06), 0 20px 40px -20px rgba(40, 30, 80, 0.35); }
+  .hd-kds { display: flex; flex-direction: column; gap: 14px; }
+  .hd-k { display: grid; gap: 10px; }
+  .hd-k :global(li) { display: flex; flex-direction: column; border-radius: 16px; background: #111113; color: #f5f5f7; font-size: 14px; padding: 0 12px 12px; overflow: hidden; }
+  .hd-k :global(li i) { font-style: normal; font-weight: 700; color: #111; padding: 6px 12px; margin: 0 -12px 8px; }
+  .hd-k :global(li.is-new) { animation: hd-new 600ms var(--ease-out); }
+  @keyframes hd-new { from { opacity: 0; transform: translateY(-16px) scale(0.96); } }
+  .hd-caj { background: #fff; box-shadow: 0 10px 40px -12px rgba(40, 30, 80, 0.18); display: flex; flex-direction: column; }
+  .hd-caj-img { width: 78%; margin: auto auto 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hd-grid > * { animation: hd-in 1000ms var(--ease-out) both; }
+    .hd-grid > :nth-child(2) { animation-delay: 120ms; } .hd-grid > :nth-child(3) { animation-delay: 240ms; }
+    @keyframes hd-in { from { opacity: 0; transform: translateY(30px); } }
+  }
+  @media (max-width: 899px) {
+    .hd-head, .hd-grid { grid-template-columns: 1fr; }
+    .hd-pos { grid-row: auto; }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-hd-k]');
+  const count = document.querySelector<HTMLElement>('[data-hd-count]');
+  let pending = 3;
+  document.addEventListener('comanda', (e) => {
+    const { n, lines } = (e as CustomEvent).detail;
+    if (!list || !count) return;
+    const items: string[] = [...lines.cocina, ...lines.barra];
+    const li = document.createElement('li');
+    li.className = 'is-new';
+    li.innerHTML = `<i style="background:#0a84ff;color:#fff">#${n} · 00:00</i><span></span>`;
+    li.querySelector('span')!.textContent = items.slice(0, 3).join(' · ');
+    list.prepend(li);
+    while (list.children.length > 2) list.lastElementChild!.remove();
+    pending += 1;
+    count.textContent = `${pending} en marcha`;
+  });
+</script>
