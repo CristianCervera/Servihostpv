@@ -6,6 +6,52 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.jpg', site).href;
+
+// What Google reads about the business: a local business in Valencia with its phones and services.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${site.href}#empresa`,
+      name: 'SERVIHOST TPV',
+      alternateName: 'SERVIHOST Systems',
+      description,
+      url: site.href,
+      logo: new URL('/logo-mark.png', site).href,
+      image: ogImage,
+      telephone: '+34633748236',
+      email: 'info@servihostpv.com',
+      priceRange: '€€',
+      address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressRegion: 'Comunitat Valenciana', addressCountry: 'ES' },
+      areaServed: [
+        { '@type': 'City', name: 'Valencia' },
+        { '@type': 'AdministrativeArea', name: 'Comunitat Valenciana' },
+        { '@type': 'Country', name: 'España' },
+      ],
+      contactPoint: [
+        { '@type': 'ContactPoint', telephone: '+34633748236', contactType: 'technical support', areaServed: 'ES', availableLanguage: ['es'] },
+        { '@type': 'ContactPoint', telephone: '+34633088505', contactType: 'sales', areaServed: 'ES', availableLanguage: ['es'] },
+      ],
+      knowsAbout: ['Software TPV', 'TPV para hostelería', 'Comanderas Android', 'Monitor de cocina', 'Carta digital', 'Cajones de cobro automático', 'Cashlogy', 'Glory CashInfinity', 'Servicio técnico TPV'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Soluciones TPV',
+        itemListElement: [
+          'Software TPV para hostelería y comercio',
+          'Comanderas Android',
+          'Monitor de cocina',
+          'Cajones de cobro automático Cashlogy y Glory',
+          'Instalación, formación y servicio técnico de TPV',
+        ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, areaServed: 'Valencia' } })),
+      },
+    },
+    { '@type': 'WebSite', '@id': `${site.href}#web`, url: site.href, name: 'SERVIHOST TPV', inLanguage: 'es-ES', publisher: { '@id': `${site.href}#empresa` } },
+  ],
+};
 ---
 
 <!doctype html>
@@ -15,14 +61,30 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <meta name="geo.region" content="ES-V" />
+    <meta name="geo.placename" content="Valencia" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="SERVIHOST" />
+    <meta property="og:site_name" content="SERVIHOST TPV" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SERVIHOST TPV: Cobra. Comanda. Controla. Software TPV para hostelería y comercio en Valencia" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#f3f1f6" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
