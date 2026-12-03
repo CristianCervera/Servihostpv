@@ -58,8 +58,9 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 <section id="top" class="hero relative" aria-labelledby="hero-title">
   <div class="hero-stage relative flex flex-col items-center overflow-hidden">
     <div class="hero-copy wrap relative z-10 pt-[clamp(28px,5vh,64px)] text-center">
-      <h1 id="hero-title" class="text-[clamp(2.75rem,8.4vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">SERVIHOST TPV</h1>
-      <p class="mx-auto mt-4 max-w-[30ch] text-[clamp(1.375rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
+      <span class="chip glass">✦ Software TPV · Valencia</span>
+      <h1 id="hero-title" class="mt-5 text-[clamp(2.75rem,8.4vw,7.5rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">SERVIHOST <span class="grad">TPV</span></h1>
+      <p class="mx-auto mt-4 max-w-[30ch] text-[clamp(1.375rem,2.4vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em]">
         Cobra. Comanda. Controla.<span class="block text-grey">Todo desde una pantalla.</span>
       </p>
     </div>
@@ -127,17 +128,17 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 
   <div class="hero-cta wrap relative z-10 flex flex-col items-center gap-5 pb-24 pt-10 text-center md:pt-14" data-rise>
     <p class="max-w-[46ch] text-lead text-grey">
-      <span class="text-snow">Pruébala ahora:</span> toca la carta y envía la comanda. El ticket de cocina y el de barra salen solos, como en tu local.
+      <span class="font-semibold text-ink">Pruébala ahora:</span> toca la carta y envía la comanda. El ticket de cocina y el de barra salen solos, como en tu local.
     </p>
     <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
       <a class="pill" href="#demo">Pedir una demo</a>
-      <a class="more" href="tel:+34633748236">Llamar al 633 748 236</a>
+      <a class="pill pill-light glass" href="tel:+34633748236">Llamar al 633 748 236</a>
     </div>
   </div>
 </section>
 
 <style>
-  .hero-stage { min-height: calc(100svh - 96px); }
+  .hero-stage { min-height: calc(100svh - 84px); }
 
   .device-wrap { display: flex; justify-content: center; perspective: 2200px; padding-inline: 12px; }
   .device { width: min(900px, 90vw, (100svh - 210px) * 1.45); transform-origin: 50% 100%; will-change: transform; }
@@ -146,7 +147,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
     padding: clamp(8px, 1.3%, 14px);
     border-radius: clamp(18px, 2.4%, 26px);
     background: #0d0d0e;
-    box-shadow: inset 0 0 0 1px #3a3a3c, 0 0 0 1px #000;
+    box-shadow: inset 0 0 0 1px #3a3a3c, 0 0 0 1px rgba(0, 0, 0, 0.6), 0 50px 90px -30px rgba(40, 30, 80, 0.45);
   }
   .screen {
     position: relative; overflow: hidden; aspect-ratio: 16 / 10;
@@ -160,12 +161,12 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
   }
   .glow {
     position: absolute; left: 50%; bottom: 4%; width: min(1100px, 100vw); height: 70%; translate: -50% 0;
-    background: radial-gradient(50% 50% at 50% 60%, rgba(217, 43, 33, 0.38), rgba(255, 138, 61, 0.12) 45%, transparent 72%);
+    background: radial-gradient(50% 50% at 50% 60%, rgba(255, 122, 89, 0.45), rgba(150, 170, 255, 0.22) 45%, transparent 72%);
     filter: blur(30px); opacity: 0; pointer-events: none;
   }
   .stand { display: flex; flex-direction: column; align-items: center; }
-  .neck { width: 16%; height: clamp(34px, 7vh, 70px); background: #2c2c2e; }
-  .base { width: 42%; height: 12px; border-radius: 0 0 14px 14px; background: #3a3a3c; }
+  .neck { width: 16%; height: clamp(34px, 7vh, 70px); background: linear-gradient(90deg, #c7c7cf, #e9e9ee, #c7c7cf); }
+  .base { width: 42%; height: 12px; border-radius: 0 0 14px 14px; background: #d4d4da; box-shadow: 0 18px 30px -12px rgba(40, 30, 80, 0.35); }
 
   /* The POS interface, sized in screen units so it scales like a real display. */
   .ui { --u: 1cqi; position: absolute; inset: 0; display: flex; flex-direction: column; color: #111; font-size: calc(var(--u) * 1.85); letter-spacing: -0.01em; line-height: 1.25; }
@@ -212,8 +213,8 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
   @media (min-width: 1400px) {
     .printer { display: flex; flex-direction: column; align-items: center; position: absolute; bottom: 0; left: calc(50% + min(450px, 45vw, (100svh - 210px) * 0.725) + 26px); width: 224px; }
     .printer-out { display: flex; gap: 6px; align-items: flex-end; justify-content: center; width: 100%; min-height: 10px; }
-    .printer-body { position: relative; width: 170px; height: 92px; border-radius: 14px 14px 8px 8px; background: #2c2c2e; box-shadow: inset 0 1px 0 #48484a; }
-    .printer-slot { position: absolute; left: 14px; right: 14px; top: 12px; height: 5px; border-radius: 3px; background: #0b0b0c; }
+    .printer-body { position: relative; width: 170px; height: 92px; border-radius: 14px 14px 8px 8px; background: linear-gradient(180deg, #fbfbfd, #e4e4ea); box-shadow: inset 0 1px 0 #fff, 0 16px 30px -14px rgba(40, 30, 80, 0.4); }
+    .printer-slot { position: absolute; left: 14px; right: 14px; top: 12px; height: 5px; border-radius: 3px; background: #2c2c2e; }
     .printer-led { position: absolute; right: 16px; bottom: 14px; width: 6px; height: 6px; border-radius: 50%; background: #34c759; }
   }
   @media (max-width: 1399px) {
@@ -223,7 +224,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
   }
 
   :global(.paper) {
-    width: 108px; background: #fff; color: #111; padding: 12px 12px 20px;
+    width: 108px; background: #fff; color: #111; padding: 12px 12px 20px; filter: drop-shadow(0 6px 10px rgba(40, 30, 80, 0.18));
     font-size: 12px; line-height: 1.35; padding: 10px 9px 18px; letter-spacing: -0.005em;
     clip-path: polygon(0 0,100% 0,100% calc(100% - 7px),95.8% 100%,91.7% calc(100% - 7px),87.5% 100%,83.3% calc(100% - 7px),79.2% 100%,75% calc(100% - 7px),70.8% 100%,66.7% calc(100% - 7px),62.5% 100%,58.3% calc(100% - 7px),54.2% 100%,50% calc(100% - 7px),45.8% 100%,41.7% calc(100% - 7px),37.5% 100%,33.3% calc(100% - 7px),29.2% 100%,25% calc(100% - 7px),20.8% 100%,16.7% calc(100% - 7px),12.5% 100%,8.3% calc(100% - 7px),4.2% 100%,0 calc(100% - 7px));
   }
@@ -273,7 +274,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: '.hero-stage',
-            start: 'top top+=52',
+            start: 'top top+=84',
             end: desk ? '+=110%' : '+=60%',
             invalidateOnRefresh: true,
             onRefresh: () => { if (cta) cta.style.marginTop = `${lift()}px`; },
@@ -286,7 +287,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
         // Lift so the terminal ends centred in the space under the product bar.
         const lift = () => {
           if (!desk) return 0;
-          const avail = window.innerHeight - 52;
+          const avail = window.innerHeight - 84;
           const natural = copy.offsetHeight + 32;
           return Math.min(0, (avail - device.offsetHeight) / 2 - natural);
         };

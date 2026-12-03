@@ -4,7 +4,7 @@
 
 <section class="wrap-wide pt-[clamp(100px,12vw,180px)]" aria-labelledby="bento-title">
   <div class="mx-auto max-w-[980px] px-[6px]">
-    <h2 id="bento-title" class="text-title" data-rise>Y todo lo demás.</h2>
+    <h2 id="bento-title" class="text-title" data-rise>Y todo lo <span class="grad">demás.</span></h2>
     <p class="mt-5 max-w-[46ch] text-lead text-grey" data-rise style="--i:1">El software TPV más completo para restaurantes, cervecerías, cafeterías, heladerías, panaderías, discotecas y tiendas.</p>
   </div>
 
@@ -14,9 +14,9 @@
       <p>Varios locales en una sola plataforma, desde cualquier navegador. Con acceso para tu asesor.</p>
       <div class="b-ui" aria-hidden="true">
         <div class="text-[15px] text-grey">Ventas de hoy · 3 locales</div>
-        <div class="text-[clamp(3rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.05em]">2.432,60 €</div>
+        <div class="text-[clamp(3rem,6vw,5.5rem)] font-extrabold leading-none tracking-[-0.05em]">2.432,60 €</div>
         <div class="mt-5 flex h-24 items-end gap-2">
-          {[38, 52, 44, 61, 70, 58, 82, 95, 66, 74, 88, 100].map((h, i) => <span class={`block flex-1 rounded-t-md ${i === 11 ? 'bg-red-hi' : 'bg-card-2'}`} style={`height:${h}%`}></span>)}
+          {[38, 52, 44, 61, 70, 58, 82, 95, 66, 74, 88, 100].map((h, i) => <span class={`block flex-1 rounded-t-md ${i === 11 ? 'bg-gradient-to-t from-red to-coral' : 'bg-ink/10'}`} style={`height:${h}%`}></span>)}
         </div>
       </div>
     </article>
@@ -40,7 +40,7 @@
       <h3>Salones y terrazas.</h3>
       <p>Varias salas, terrazas y habitaciones, cada una con su plano.</p>
       <div class="b-ui flex gap-2 text-[18px] font-semibold" aria-hidden="true">
-        <span class="rounded-full bg-card-2 px-5 py-2.5">Salón</span><span class="rounded-full bg-snow px-5 py-2.5 text-graphite">Terraza</span><span class="rounded-full bg-card-2 px-5 py-2.5">Barra</span>
+        <span class="rounded-full bg-card-2 px-5 py-2.5">Salón</span><span class="rounded-full bg-ink px-5 py-2.5 text-white">Terraza</span><span class="rounded-full bg-card-2 px-5 py-2.5">Barra</span>
       </div>
     </article>
 
@@ -77,7 +77,7 @@
       <h3>Proveedores, facturas y contabilidad.</h3>
       <p>Pedidos a proveedores, facturación a clientes, tickets, albaranes y arqueo de caja, todo en el mismo sistema.</p>
       <div class="b-ui flex flex-wrap gap-2 text-[17px]" aria-hidden="true">
-        {['Albarán 0412', 'Factura F-2026-188', 'Arqueo · cuadrado'].map((x, i) => <span class={`rounded-full px-5 py-2.5 ${i === 2 ? 'bg-snow font-semibold text-graphite' : 'bg-card-2'}`}>{x}</span>)}
+        {['Albarán 0412', 'Factura F-2026-188', 'Arqueo · cuadrado'].map((x, i) => <span class={`rounded-full px-5 py-2.5 ${i === 2 ? 'bg-ink font-semibold text-white' : 'bg-card-2'}`}>{x}</span>)}
       </div>
     </article>
   </div>
@@ -85,7 +85,16 @@
 
 <style>
   .bgrid { display: grid; gap: 16px; }
-  .b { display: flex; flex-direction: column; gap: 8px; border-radius: 28px; background: var(--color-card); padding: 32px; min-height: 340px; }
+  .b {
+    display: flex; flex-direction: column; gap: 8px; border-radius: 36px; padding: 32px; min-height: 340px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 40px -12px rgba(40, 30, 80, 0.18);
+    transition: transform 300ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .b:hover { transform: translateY(-4px); } }
+  .b :global(.bg-card-2) { box-shadow: 0 6px 16px -8px rgba(40, 30, 80, 0.3); }
   .b h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); letter-spacing: -0.025em; }
   .b p { color: var(--color-grey); max-width: 38ch; }
   .b-ui { margin-top: auto; padding-top: 28px; }

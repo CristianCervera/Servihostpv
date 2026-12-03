@@ -8,11 +8,11 @@ const stats = [
 ---
 
 <section class="wrap pt-[clamp(100px,12vw,180px)]" aria-labelledby="num-title">
-  <h2 id="num-title" class="max-w-[16ch] text-title" data-rise>Rápido en todo lo que importa.</h2>
-  <dl class="mt-14 grid gap-x-10 gap-y-14 sm:grid-cols-2 md:mt-20">
+  <h2 id="num-title" class="max-w-[16ch] text-title" data-rise>Rápido en todo lo que <span class="grad">importa.</span></h2>
+  <dl class="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20">
     {stats.map((s, i) => (
-      <div data-rise style={`--i:${i % 2}`}>
-        <dt class="text-[clamp(4.5rem,11vw,9rem)] font-semibold leading-[0.9] tracking-[-0.05em] tabular-nums">
+      <div class="glass rounded-[36px] p-8 md:p-10" data-rise style={`--i:${i % 2}`}>
+        <dt class="text-[clamp(3.5rem,7vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em] tabular-nums">
           <span class="figure-red">{s.pre}</span><span data-count={s.n}>{s.n}</span><span class="figure-red">{s.unit}</span>
         </dt>
         <dd class="mt-4 max-w-[24ch] text-lead text-grey">{s.text}</dd>

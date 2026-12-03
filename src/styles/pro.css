@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
-  --color-night: #000000;
-  --color-card: #1d1d1f;
-  --color-card-2: #2c2c2e;
+  /* Liquid Glass: light page, frosted panels, coral-red accent. */
+  --color-night: #f3f1f6;
+  --color-ink: #14151a;
+  --color-card: rgba(255, 255, 255, 0.55);
+  --color-card-2: #ffffff;
   --color-snow: #f5f5f7;
   --color-paper: #ffffff;
-  --color-graphite: #1d1d1f;
-  --color-grey: #86868b;
-  --color-grey-2: #6e6e73;
-  --color-red: #d92b21;
-  --color-red-hi: #ff5a4f;
+  --color-graphite: #14151a;
+  --color-grey: #5d6170;
+  --color-grey-2: #5d6170;
+  --color-red: #e8352a;
+  --color-red-hi: #d93025;
+  --color-coral: #ff7a59;
   --color-ember: #ff8a3d;
 
   --text-display: clamp(3.25rem, 9vw, 8.5rem);
@@ -30,13 +33,13 @@
   --m-wide: max(16px, calc((100vw - 1260px) / 2));
 }
 
-html { -webkit-text-size-adjust: 100%; background: #000; }
+html { -webkit-text-size-adjust: 100%; background: #f3f1f6; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
-  background: var(--color-night);
-  color: var(--color-snow);
+  background: transparent;
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.47;
@@ -46,13 +49,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
 p { text-wrap: pretty; }
 
 .wrap { padding-inline: var(--m); }
 .wrap-wide { padding-inline: var(--m-wide); }
 
-:focus-visible { outline: 3px solid var(--color-red-hi); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--color-red); color: #fff; }
 
 .sr-only {
@@ -60,20 +63,20 @@ p { text-wrap: pretty; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Buttons: Apple's pill. */
+/* Buttons: glossy pill. */
 .pill {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
-  min-height: 44px; padding: 0 22px; border-radius: 980px;
-  background: var(--color-red); color: #fff; font-size: 17px; font-weight: 400;
-  transition: background-color 200ms ease, transform 160ms var(--ease-out);
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff5a47, #e2321f); color: #fff; font-size: 17px; font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 12px 30px -10px rgba(232, 53, 42, 0.7);
+  transition: filter 200ms ease, transform 160ms var(--ease-out), box-shadow 200ms ease;
 }
 .pill:active { transform: scale(0.97); }
-.pill-ghost { background: transparent; color: var(--color-red-hi); box-shadow: inset 0 0 0 1px var(--color-red-hi); }
-.pill-light { background: #fff; color: #1d1d1f; }
+.pill-ghost { background: none; color: var(--color-ink); }
+.pill-light { background: #fff; color: var(--color-ink); box-shadow: 0 8px 24px -12px rgba(40, 30, 80, 0.3); }
 @media (hover: hover) and (pointer: fine) {
-  .pill:hover { background: #c1241b; }
-  .pill-ghost:hover { background: var(--color-red-hi); color: #fff; }
-  .pill-light:hover { background: #e8e8ed; }
+  .pill:hover { filter: brightness(1.06); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 16px 36px -10px rgba(232, 53, 42, 0.8); }
+  .pill-light:hover { background: #f7f7fa; }
 }
 
 .more {
@@ -85,7 +88,7 @@ p { text-wrap: pretty; }
   .more:hover { text-decoration: underline; text-underline-offset: 0.18em; }
   .more:hover::after { transform: translateX(3px); }
 }
-.light .more { color: #c1241b; }
+.light .more { color: var(--color-red-hi); }
 
 /* Reveal on scroll: visible without script, rises once with it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -97,11 +100,34 @@ p { text-wrap: pretty; }
   .js [data-rise].is-in { opacity: 1; transform: none; }
 }
 
-/* Light chapters, as Apple alternates black and #f5f5f7. */
-.light { background: var(--color-snow); color: var(--color-graphite); }
+/* Former light chapters: the page is light everywhere now, so they sit on the same glass background. */
+.light { color: var(--color-ink); }
 .light .muted { color: var(--color-grey-2); }
 .muted { color: var(--color-grey); }
 
 /* Big figure type, flat colours only. */
 .figure-red { color: var(--color-red-hi); }
-.light .figure-red { color: #c1241b; }
+
+/* Glass surfaces. */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 40px -12px rgba(40, 30, 80, 0.18);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.grad {
+  background: linear-gradient(90deg, var(--color-red), var(--color-coral) 60%, #ffb347);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.chip { display: inline-flex; align-items: center; gap: 0.4em; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--color-grey); }
+
+/* Soft colour fields behind everything. */
+.blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blobs i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.75; }
+.blobs .b1 { width: 55vw; height: 55vw; left: -10vw; top: -15vw; background: #ffc2b3; }
+.blobs .b2 { width: 45vw; height: 45vw; right: -10vw; top: 10vh; background: #c9d4ff; }
+.blobs .b3 { width: 40vw; height: 40vw; left: 30vw; bottom: -20vw; background: #ffe0a8; }

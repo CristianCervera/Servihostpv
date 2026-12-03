@@ -5,7 +5,7 @@ const rowB = ['Juguettos', 'Ferretería El Globo', 'MadLab Zaragoza', 'Los Batan
 
 <section id="clientes" class="overflow-hidden pt-[clamp(100px,12vw,180px)]" aria-labelledby="cli-title">
   <div class="wrap">
-    <h2 id="cli-title" class="max-w-[14ch] text-title" data-rise>Ya cobran con SERVIHOST.</h2>
+    <h2 id="cli-title" class="max-w-[14ch] text-title" data-rise>Ya cobran con <span class="grad">SERVIHOST.</span></h2>
     <p class="mt-5 max-w-[44ch] text-lead text-grey" data-rise style="--i:1">Bares, restaurantes, hoteles, tiendas y centros de ocio, de Valencia a Granada.</p>
   </div>
 
@@ -19,10 +19,10 @@ const rowB = ['Juguettos', 'Ferretería El Globo', 'MadLab Zaragoza', 'Los Batan
 <style>
   .mq { display: flex; flex-direction: column; gap: 10px; }
   .mq-row { overflow: hidden; }
-  .mq-track { display: flex; width: max-content; gap: 10px; }
+  .mq-track { display: flex; width: max-content; gap: 10px; padding-block: 14px; }
   .mq-track span {
-    flex: none; padding: 18px 28px; border-radius: 999px; background: var(--color-card);
-    font-size: clamp(1.25rem, 2.2vw, 1.875rem); font-weight: 600; letter-spacing: -0.025em; color: #f5f5f7;
+    flex: none; padding: 18px 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 8px 24px -14px rgba(40, 30, 80, 0.3);
+    font-size: clamp(1.25rem, 2.2vw, 1.875rem); font-weight: 700; letter-spacing: -0.025em; color: var(--color-ink);
   }
   @media (prefers-reduced-motion: no-preference) {
     .mq-track { animation: mq 60s linear infinite; }

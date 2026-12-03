@@ -8,7 +8,8 @@ import impresora from '../../assets/impresora.jpg';
 
 <section id="hardware" class="light pb-[clamp(100px,12vw,160px)]" aria-labelledby="hw-title">
   <div class="wrap">
-    <h2 id="hw-title" class="max-w-[14ch] text-title" data-rise>Hardware a la altura.</h2>
+    <span class="chip glass" data-rise>Hardware</span>
+    <h2 id="hw-title" class="mt-4 max-w-[14ch] text-title" data-rise>Hardware a la <span class="grad">altura.</span></h2>
     <p class="mt-5 max-w-[44ch] text-lead text-grey-2" data-rise style="--i:1">
       Trabajamos con las marcas líderes del punto de venta: SAM4S, filial de Samsung, Dibal y Honeywell.
     </p>
@@ -36,9 +37,9 @@ import impresora from '../../assets/impresora.jpg';
 
 <style>
   .bento { display: grid; gap: 16px; }
-  .tile { position: relative; overflow: hidden; border-radius: 28px; background: #fff; padding: 32px; display: flex; flex-direction: column; min-height: 460px; }
-  .tile-copy h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.025em; color: #1d1d1f; }
-  .tile-copy p { margin-top: 8px; max-width: 34ch; color: #6e6e73; font-size: 17px; }
+  .tile { position: relative; overflow: hidden; border-radius: 36px; background: #fff; border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 10px 40px -12px rgba(40, 30, 80, 0.18); padding: 32px; display: flex; flex-direction: column; min-height: 460px; }
+  .tile-copy h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.025em; color: var(--color-ink); font-weight: 800; }
+  .tile-copy p { margin-top: 8px; max-width: 34ch; color: var(--color-grey); font-size: 17px; }
   .tile-img { margin: auto auto 0; width: 82%; height: auto; max-height: 340px; object-fit: contain; transition: transform 900ms var(--ease-apple); }
   @media (hover: hover) and (pointer: fine) { .tile:hover .tile-img { transform: scale(1.04); } }
   @media (min-width: 900px) {

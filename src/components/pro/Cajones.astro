@@ -32,12 +32,13 @@ const perks = [
 
 <section id="cajones" class="light pb-[clamp(100px,12vw,160px)] pt-[clamp(100px,12vw,160px)]" aria-labelledby="caj-title">
   <div class="wrap text-center">
-    <h2 id="caj-title" class="text-title" data-rise>Cajón de cobro automático.</h2>
-    <p class="mx-auto mt-4 text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-grey-2" data-rise style="--i:1">La caja cuadra sola.</p>
+    <span class="chip glass" data-rise>Cobro automático</span>
+    <h2 id="caj-title" class="mt-4 text-title" data-rise>Cajón de cobro automático.</h2>
+    <p class="mx-auto mt-4 text-[clamp(1.5rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]" data-rise style="--i:1"><span class="grad">La caja cuadra sola.</span></p>
   </div>
 
   <div class="wrap-wide mt-12 md:mt-16">
-    <div class="viewer relative mx-auto aspect-[16/10] max-w-[1100px] overflow-hidden rounded-[28px] bg-white">
+    <div class="viewer relative mx-auto aspect-[16/10] max-w-[1100px] overflow-hidden rounded-[40px] bg-white shadow-[0_30px_80px_-30px_rgba(40,30,80,0.35)]">
       {models.map((m, i) => (
         <Image src={m.img} alt={m.alt} widths={[600, 1000]} sizes="(min-width: 1100px) 1000px, 92vw" class="caj-img absolute inset-0 m-auto h-[82%] w-[82%] object-contain" data-model={m.id} loading="lazy" style={i === 0 ? '' : 'opacity:0;transform:scale(0.96)'} />
       ))}
@@ -65,15 +66,15 @@ const perks = [
 
   <div class="wrap mt-20 grid gap-4 md:grid-cols-3">
     {modes.map(([k, v], i) => (
-      <div class="rounded-[22px] bg-white p-7" data-rise style={`--i:${i}`}>
+      <div class="glass rounded-[28px] p-7" data-rise style={`--i:${i}`}>
         <h3 class="text-[24px] tracking-[-0.02em]">{k}</h3>
         <p class="muted mt-2">{v}</p>
       </div>
     ))}
   </div>
 
-  <ul class="wrap mt-16 grid gap-x-10 gap-y-6 text-[19px] sm:grid-cols-2">
-    {perks.map((p) => <li class="flex gap-3" data-rise><span class="mt-[0.55em] h-2 w-2 flex-none rounded-full bg-red"></span>{p}</li>)}
+  <ul class="wrap mt-4 grid gap-4 text-[18px] font-semibold sm:grid-cols-2">
+    {perks.map((p) => <li class="glass flex items-center gap-3 rounded-[22px] px-6 py-5" data-rise><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-[#30c45a] text-[14px] font-extrabold text-white">✓</span>{p}</li>)}
   </ul>
 
   <div class="wrap mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
@@ -84,9 +85,9 @@ const perks = [
 
 <style>
   .caj-img { transition: opacity 600ms var(--ease-apple), transform 800ms var(--ease-apple); }
-  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #e8e8ed; }
-  .seg-btn { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; color: #1d1d1f; transition: background-color 250ms, box-shadow 250ms; }
-  .seg-btn[aria-selected='true'] { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); font-weight: 600; }
+  .seg { display: inline-flex; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.85); }
+  .seg-btn { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; color: var(--color-ink); transition: background-color 250ms, box-shadow 250ms; }
+  .seg-btn[aria-selected='true'] { background: #fff; box-shadow: 0 6px 16px -6px rgba(40, 30, 80, 0.3); font-weight: 700; }
 </style>
 
 <script>
