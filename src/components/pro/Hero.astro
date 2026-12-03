@@ -113,7 +113,6 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
                 </div>
               </div>
             </div>
-            <div class="screen-off" data-screen-off aria-hidden="true"></div>
           </div>
         </div>
         <div class="stand" aria-hidden="true"><span class="neck"></span><span class="base"></span></div>
@@ -149,8 +148,13 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 <style>
   .hero-stage { min-height: calc(100svh - 84px); }
 
-  .device-wrap { display: flex; justify-content: center; perspective: 2200px; padding-inline: 12px; }
-  .device { width: min(900px, 90vw, (100svh - 210px) * 1.45); transform-origin: 50% 100%; will-change: transform; }
+  .device-wrap { display: flex; flex-wrap: wrap; justify-content: center; padding-inline: 12px; }
+  .device { width: min(900px, 90vw, (100svh - 210px) * 1.45); }
+  /* The terminal is always upright and switched on; it just fades up once on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .device, .printer { animation: rise 1000ms var(--ease-out) 150ms both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+  }
 
   .bezel {
     padding: clamp(8px, 1.3%, 14px);
@@ -164,14 +168,10 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
     container-type: inline-size;
     background: #eef0f3;
   }
-  .screen-off {
-    position: absolute; inset: 0; pointer-events: none;
-    background: #050506;
-  }
   .glow {
     position: absolute; left: 50%; bottom: 4%; width: min(1100px, 100vw); height: 70%; translate: -50% 0;
     background: radial-gradient(50% 50% at 50% 60%, rgba(255, 122, 89, 0.45), rgba(150, 170, 255, 0.22) 45%, transparent 72%);
-    filter: blur(30px); opacity: 0; pointer-events: none;
+    filter: blur(30px); pointer-events: none;
   }
   .stand { display: flex; flex-direction: column; align-items: center; }
   .neck { width: 16%; height: clamp(34px, 7vh, 70px); background: linear-gradient(90deg, #c7c7cf, #e9e9ee, #c7c7cf); }
@@ -261,56 +261,6 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const device = document.querySelector<HTMLElement>('[data-device]');
-  const off = document.querySelector<HTMLElement>('[data-screen-off]');
-
-  // The terminal stands up and switches on as the page scrolls.
-  if (device && off) {
-    if (reduce) {
-      off.style.opacity = '0';
-      document.querySelector<HTMLElement>('[data-glow]')!.style.opacity = '1';
-    } else {
-      const mm = gsap.matchMedia();
-      mm.add({ desk: '(min-width: 768px)', phone: '(max-width: 767px)' }, (ctx) => {
-        const desk = ctx.conditions!.desk;
-        const copy = document.querySelector<HTMLElement>('.hero-copy')!;
-        const cta = desk ? document.querySelector<HTMLElement>('.hero-cta') : null;
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.hero-stage',
-            start: 'top top+=84',
-            end: desk ? '+=110%' : '+=60%',
-            invalidateOnRefresh: true,
-            onRefresh: () => { if (cta) cta.style.marginTop = `${lift()}px`; },
-            scrub: 0.8,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
-        // On desktop the title gives way and the terminal rises into its place.
-        // Lift so the terminal ends centred in the space under the product bar.
-        const lift = () => {
-          if (!desk) return 0;
-          const avail = window.innerHeight - 84;
-          const natural = copy.offsetHeight + 32;
-          return Math.min(0, (avail - device.offsetHeight) / 2 - natural);
-        };
-        tl.fromTo(device, { rotateX: desk ? 62 : 24, y: desk ? 0 : '10%', scale: desk ? 0.8 : 0.92 }, { rotateX: 0, y: lift, scale: 1, ease: 'power2.out', duration: 1 }, 0)
-          .to(copy, { y: desk ? -120 : -20, opacity: desk ? 0 : 0.6, ease: 'power1.in', duration: 0.38 }, 0)
-          .fromTo('.printer', { y: 0 }, { y: lift, ease: 'power2.out', duration: 1 }, 0)
-          .fromTo(off, { opacity: 1 }, { opacity: 0, ease: 'power1.inOut', duration: 0.35 }, 0.62)
-          .fromTo('[data-glow]', { opacity: 0, y: 0 }, { opacity: 1, y: lift, ease: 'power1.inOut', duration: 0.4 }, 0.6);
-        if (cta) cta.style.marginTop = `${lift()}px`;
-        return () => { if (cta) cta.style.marginTop = ''; };
-      });
-    }
-  }
-
   // The comandera itself.
   const root = document.querySelector<HTMLElement>('[data-comandera]');
   if (root) {
