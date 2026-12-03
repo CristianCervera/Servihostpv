@@ -126,13 +126,22 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
     </div>
   </div>
 
-  <div class="hero-cta wrap relative z-10 flex flex-col items-center gap-5 pb-24 pt-10 text-center md:pt-14" data-rise>
-    <p class="max-w-[46ch] text-lead text-grey">
-      <span class="font-semibold text-ink">Pruébala ahora:</span> toca la carta y envía la comanda. El ticket de cocina y el de barra salen solos, como en tu local.
+  <div class="hero-cta wrap relative z-10 flex flex-col items-center gap-6 pb-24 pt-10 text-center md:pt-14" data-rise>
+    <span class="chip glass">✦ Pruébala ahora</span>
+    <p class="max-w-[46ch] text-[1.2rem] leading-[1.5] text-grey">
+      Toca la carta y envía la comanda. El ticket de cocina y el de barra salen solos, como en tu local.
     </p>
-    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-      <a class="pill" href="#demo">Pedir una demo</a>
-      <a class="pill pill-light glass" href="tel:+34633748236">Llamar al 633 748 236</a>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a class="pill !min-h-[52px] !px-[26px]" href="#demo">Pedir una demo</a>
+      <a class="pill pill-light glass !min-h-[52px] !px-[26px]" href="tel:+34633748236">📞 633 748 236</a>
+    </div>
+    <div class="glass mt-2 inline-flex items-center gap-3.5 rounded-full py-2.5 pl-2.5 pr-5 text-left">
+      <div class="flex" aria-hidden="true">
+        <span class="grid h-[38px] w-[38px] place-items-center rounded-full border-2 border-white bg-red text-[12px] font-bold text-white">LS</span>
+        <span class="-ml-2 grid h-[38px] w-[38px] place-items-center rounded-full border-2 border-white bg-[#5b6cff] text-[12px] font-bold text-white">CJ</span>
+        <span class="-ml-2 grid h-[38px] w-[38px] place-items-center rounded-full border-2 border-white bg-[#f2a516] text-[12px] font-bold text-white">MN</span>
+      </div>
+      <div><b class="block font-bold">+15 años</b><small class="text-[13px] text-grey">instalando en Valencia</small></div>
     </div>
   </div>
 </section>
