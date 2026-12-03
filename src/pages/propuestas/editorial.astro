@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import sirena from '../../assets/la-sirena.jpg';
+import hostelero from '../../assets/hostelero.jpg';
+import cashlogy from '../../assets/cashlogy.jpg';
+import titan from '../../assets/titan.jpg';
+import forza from '../../assets/forza.jpg';
+import impresora from '../../assets/impresora.jpg';
+import dibal from '../../assets/dibal.jpg';
+import { nav, features, stats, cajones, hardware, clients, service, contact } from '../../lib/propuestas';
+const hwImgs = [titan, forza, impresora, dibal];
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Propuesta C · Editorial cálido · SERVIHOST TPV</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="topline">Instalación y servicio técnico en Valencia · {contact.tecnico[0]}</div>
+  <header class="nav in">
+    <a href="#" class="brand">Servihost<sup>®</sup></a>
+    <ul>{nav.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+    <a class="link-btn" href="#demo">Pedir demo →</a>
+  </header>
+
+  <main>
+    <section class="hero in">
+      <p class="eyebrow">Nº 01 — Software TPV para hostelería y comercio</p>
+      <h1>El TPV que trabaja <em>como tu mejor camarero.</em></h1>
+      <div class="hero-row">
+        <p class="lead">Cobra, comanda y controla tu local desde una pantalla. TPV, comanderas, monitor de cocina y cajones de cobro automático, instalados y atendidos por nosotros desde hace más de quince años.</p>
+        <a class="btn" href="#demo">Pide tu demo</a>
+      </div>
+      <figure class="hero-img">
+        <Image src={sirena} alt="Barra del Restaurante La Sirena" widths={[900, 1600, 2200]} sizes="100vw" />
+        <figcaption><span>Fig. 1</span> Restaurante La Sirena, Valencia. TPV y cajón Cashlogy.</figcaption>
+      </figure>
+    </section>
+
+    <section class="stats in">
+      {stats.map((s) => <div><b>{s.n}</b><span>{s.text}</span></div>)}
+    </section>
+
+    <section id="comanda" class="in sec">
+      <div class="sec-head"><span class="num">§ 02</span><h2>Una comanda, <em>tres destinos.</em></h2></div>
+      <ol class="list">
+        {features.map((f, i) => (
+          <li><span class="idx">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.text}</p><span class="tag">{f.tag}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="quote in">
+      <blockquote>“La comanda llega a cocina <em>antes</em> de que el camarero vuelva a la barra.”</blockquote>
+      <div class="q-img"><Image src={hostelero} alt="Hostelero usando el TPV" widths={[500, 900]} sizes="40vw" /></div>
+    </section>
+
+    <section id="cajones" class="cream">
+      <div class="in split">
+        <div class="caj-img"><Image src={cashlogy} alt="Cajón Cashlogy 1500" widths={[600, 1000]} sizes="50vw" /></div>
+        <div>
+          <span class="num">§ 03 — Cobro</span>
+          <h2>La caja <em>cuadra sola.</em></h2>
+          <p class="lead">{cajones.models[0].name}: {cajones.models[0].text} {cajones.models[1].name}: {cajones.models[1].text}</p>
+          <ul class="perks">{cajones.perks.map((p) => <li>{p}</li>)}</ul>
+          <p class="price"><em>{cajones.price}</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware" class="in sec">
+      <div class="sec-head"><span class="num">§ 04</span><h2>Hardware <em>a la altura.</em></h2></div>
+      <div class="hw">
+        {hardware.map((h, i) => (
+          <article><div class="hw-img"><Image src={hwImgs[i]} alt={h.name} widths={[400, 700]} sizes="25vw" /></div><span class="idx">Fig. {i + 2}</span><h3>{h.name}</h3><p>{h.text}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="in sec svc">
+      <div class="sec-head"><span class="num">§ 05</span><h2>Lo instalamos. <em>Lo atendemos.</em></h2></div>
+      <div class="cols">{service.map((s) => <div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+    </section>
+
+    <section id="clientes" class="in sec">
+      <p class="eyebrow center">Ya cobran con nosotros</p>
+      <p class="clients">{clients.map((c, i) => <><span>{c}</span>{i < clients.length - 1 && <i> · </i>}</>)}</p>
+    </section>
+
+    <section id="demo" class="dark">
+      <div class="in">
+        <h2>Pide tu <em>demo.</em></h2>
+        <div class="demo-row">
+          <p class="lead">Vamos a tu local, vemos cómo trabajas y te proponemos el equipo justo. Sin compromiso.</p>
+          <form class="form" onsubmit="return false">
+            <label>Nombre<input /></label><label>Teléfono<input /></label>
+            <button class="btn btn-light">Enviar solicitud →</button>
+          </form>
+        </div>
+        <div class="contact"><div><span>Servicio técnico</span>{contact.tecnico[0]}</div><div><span>Comercial</span>{contact.comercial[0]}</div><div><span>Email</span>{contact.email[0]}</div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot in"><span>© 2026 Servihost Systems — Valencia</span><a href="/propuestas">← Ver todas las propuestas</a></footer>
+</body>
+</html>
+
+<style is:global>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--paper:#f6f1e9;--cream:#ede4d3;--ink:#1e1a16;--dim:#6f665b;--rule:#d8cdbb;--red:#b8321f}
+  body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;font-size:17px}
+  a{color:inherit;text-decoration:none} img{display:block;max-width:100%;height:auto} ul,ol{list-style:none}
+  .in{width:min(1280px,100% - 48px);margin-inline:auto}
+  h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:1;letter-spacing:-.02em}
+  em{font-style:italic;color:var(--red)}
+  .topline{background:var(--ink);color:#e8dfd0;text-align:center;font-size:13px;padding:8px;letter-spacing:.04em}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--ink)}
+  .brand{font-family:"Instrument Serif",serif;font-size:32px;letter-spacing:-.02em} .brand sup{font-size:12px;font-family:"Inter Tight"}
+  .nav ul{display:flex;gap:32px;font-size:15px} .nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+  .link-btn{font-weight:500;border-bottom:1px solid}
+  .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim)} .center{text-align:center}
+  .hero{padding-top:70px}
+  .hero h1{font-size:clamp(3.6rem,10vw,10rem);margin:26px 0 40px;max-width:14ch;line-height:.92;letter-spacing:-.035em}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:50px}
+  .lead{max-width:52ch;font-size:1.15rem;color:var(--dim)}
+  .btn{display:inline-flex;align-items:center;height:56px;padding:0 32px;border-radius:99px;background:var(--red);color:#fff;font-weight:500;white-space:nowrap;border:0;font:inherit;cursor:pointer}
+  .btn-light{background:var(--paper);color:var(--ink)}
+  .hero-img img{width:100%;aspect-ratio:21/9;object-fit:cover}
+  figcaption{display:flex;gap:14px;font-size:13px;color:var(--dim);padding-top:12px;border-bottom:1px solid var(--rule);padding-bottom:12px} figcaption span{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink)}
+  .stats div{padding:44px 24px 36px;border-left:1px solid var(--rule)} .stats div:first-child{border-left:0;padding-left:0}
+  .stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(3rem,6vw,5.4rem);line-height:1} .stats span{color:var(--dim);font-size:15px}
+  .sec{padding-top:130px}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:12px}
+  .num{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  h2{font-size:clamp(3rem,7vw,6.4rem)}
+  .list li{display:grid;grid-template-columns:200px 1.1fr 1.4fr 120px;gap:20px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--rule);transition:background .3s,padding .3s}
+  .list li:hover{background:var(--cream);padding-inline:16px}
+  .idx{font-size:13px;color:var(--dim);letter-spacing:.1em} .list h3{font-size:clamp(1.8rem,3vw,2.6rem)} .list p{color:var(--dim)} .tag{justify-self:end;font-size:12px;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--ink);border-radius:99px;padding:4px 12px}
+  .quote{display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:center;padding:150px 0}
+  blockquote{font-family:"Instrument Serif",serif;font-size:clamp(2.4rem,4.8vw,4.4rem);line-height:1.05;letter-spacing:-.02em}
+  .q-img img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:sepia(.15)}
+  .cream{background:var(--cream);padding:120px 0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .caj-img{background:#fff;padding:50px} .caj-img img{width:100%}
+  .split h2{margin:18px 0 24px} .perks{margin:30px 0;border-top:1px solid var(--rule)} .perks li{padding:14px 0;border-bottom:1px solid var(--rule)} .perks li::before{content:"— ";color:var(--red)}
+  .price{font-family:"Instrument Serif",serif;font-size:2.6rem}
+  .hw{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+  .hw-img{background:#fff;aspect-ratio:4/5;display:grid;place-items:center;padding:24px;margin-bottom:14px} .hw-img img{max-height:100%;object-fit:contain}
+  .hw h3{font-size:2rem;margin:6px 0} .hw p{color:var(--dim);font-size:15px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px} .cols h3{font-size:2.2rem;margin-bottom:12px} .cols p{color:var(--dim)} .cols div{border-top:2px solid var(--ink);padding-top:20px}
+  .clients{font-family:"Instrument Serif",serif;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.25;text-align:center;margin-top:28px;text-wrap:balance} .clients i{color:var(--red);font-style:normal}
+  .dark{background:var(--ink);color:var(--paper);padding:130px 0 100px;margin-top:130px}
+  .dark h2{font-size:clamp(4rem,12vw,11rem)} .dark em{color:#f0a07c}
+  .demo-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px;align-items:start} .dark .lead{color:#b9ad9c}
+  .form{display:grid;gap:18px} .form label{display:grid;gap:6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#b9ad9c}
+  .form input{background:transparent;border:0;border-bottom:1px solid #6f665b;color:var(--paper);font:inherit;font-size:22px;padding:8px 0;text-transform:none}
+  .form .btn{justify-self:start;margin-top:10px}
+  .contact{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid #4a433b;font-family:"Instrument Serif",serif;font-size:2rem}
+  .contact div{padding-top:22px} .contact span{display:block;font-family:"Inter Tight";font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b9ad9c}
+  .foot{display:flex;justify-content:space-between;padding:28px 0;font-size:14px;color:var(--dim)}
+  @media (max-width:900px){.nav ul{display:none}.hero-row,.split,.quote,.demo-row{grid-template-columns:1fr;flex-direction:column;align-items:flex-start}.stats,.hw{grid-template-columns:1fr 1fr}.sec-head{grid-template-columns:1fr}.list li{grid-template-columns:50px 1fr}.list p{grid-column:2}.tag{display:none}.cols,.contact{grid-template-columns:1fr}}
+</style>
