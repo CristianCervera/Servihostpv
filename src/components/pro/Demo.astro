@@ -23,6 +23,8 @@ const d = t.demo;
         {d.options.map((o) => <option>{o}</option>)}
       </select>
     </div>
+    <input type="hidden" name="referencia" data-ref />
+    <p class="sm:col-span-2 text-center text-[15px] font-semibold text-white" data-ref-note hidden></p>
     <div class="sm:col-span-2 mt-4 flex flex-col items-center gap-3">
       <button type="submit" class="pill pill-light !min-h-[56px] !px-10 !text-[18px]">{d.submit}</button>
       <p class="min-h-[1.5rem] text-[15px] text-white/90" data-form-status role="status"></p>
@@ -59,6 +61,19 @@ const d = t.demo;
   import { L } from '../../i18n/client';
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   if (form) {
+    // "Quiero algo así" on a success story: remember which one and preselect the business type.
+    const ref = form.querySelector<HTMLInputElement>('[data-ref]')!;
+    const note = form.querySelector<HTMLElement>('[data-ref-note]')!;
+    const biz = form.querySelector<HTMLSelectElement>('#f-biz')!;
+    document.querySelectorAll<HTMLAnchorElement>('[data-case-cta]').forEach((a) =>
+      a.addEventListener('click', () => {
+        ref.value = a.dataset.caseCta!;
+        biz.selectedIndex = +a.dataset.caseOpt!;
+        note.textContent = L.demo.like.replace('{name}', ref.value);
+        note.hidden = false;
+        setTimeout(() => form.querySelector<HTMLInputElement>('#f-name')!.focus({ preventScroll: true }), 900);
+      }),
+    );
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -74,9 +89,9 @@ const d = t.demo;
         (!name ? nameEl : telEl).focus();
         return;
       }
-      const [fN, fT, fE, fB, fL] = L.demo.fields;
+      const [fN, fT, fE, fB, fL, fR] = L.demo.fields;
       const langName = { es: 'Español', va: 'Valencià', en: 'English' }[L.lang];
-      const body = `${L.demo.intro}\n\n${fN}: ${name}\n${fT}: ${tel}\n${fE}: ${d.get('email') || '-'}\n${fB}: ${d.get('negocio')}\n${fL}: ${langName}\n`;
+      const body = `${L.demo.intro}\n\n${fN}: ${name}\n${fT}: ${tel}\n${fE}: ${d.get('email') || '-'}\n${fB}: ${d.get('negocio')}\n${fL}: ${langName}\n${d.get('referencia') ? `${fR}: ${d.get('referencia')}\n` : ''}`;
       window.location.href = `mailto:info@servihostpv.com?subject=${encodeURIComponent(L.demo.subject + ' ' + name)}&body=${encodeURIComponent(body)}`;
       status.textContent = L.demo.opening;
     });

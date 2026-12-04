@@ -31,11 +31,11 @@ export const ITEMS: Record<Item, T> = {
   loyalty: { es: 'Fidelización', va: 'Fidelització', en: 'Loyalty' },
 };
 
-export interface Case { id: string; name: string; img: ImageMetadata; pos?: string; kind: T; place?: string; items: Item[]; text: T }
+export interface Case { id: string; name: string; img: ImageMetadata; pos?: string; /** Index of the matching "Tu negocio" option in the demo form. */ opt: number; kind: T; place?: string; items: Item[]; text: T }
 
 export const CASES: Case[] = [
   {
-    id: 'mamma-nostra', name: 'Mamma Nostra', img: mamma, place: 'Calpe',
+    id: 'mamma-nostra', opt: 1, name: 'Mamma Nostra', img: mamma, place: 'Calpe',
     kind: { es: 'Restaurante', va: 'Restaurant', en: 'Restaurant' },
     items: ['comanderas', 'printers', 'glory', 'tpv'],
     text: {
@@ -45,7 +45,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'casa-jeronimo', name: 'Casa Jerónimo', img: jeronimo, pos: '50% 0%',
+    id: 'casa-jeronimo', opt: 1, name: 'Casa Jerónimo', img: jeronimo, pos: '50% 0%',
     kind: { es: 'Bar restaurante', va: 'Bar restaurant', en: 'Bar and restaurant' },
     items: ['multisite', 'comanderas', 'kds', 'glory'],
     text: {
@@ -55,7 +55,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'alymar', name: 'Pollos Asados Alymar', img: alymar,
+    id: 'alymar', opt: 2, name: 'Pollos Asados Alymar', img: alymar,
     kind: { es: 'Asador', va: 'Rostidor', en: 'Rotisserie' },
     items: ['glory', 'software', 'training'],
     text: {
@@ -65,7 +65,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'street-food', name: 'Street Food by Chema Soler', img: streetfood,
+    id: 'street-food', opt: 1, name: 'Street Food by Chema Soler', img: streetfood,
     kind: { es: 'Gastro croquetería', va: 'Gastro croqueteria', en: 'Gourmet croquette bar' },
     items: ['tpv', 'kds', 'drawer'],
     text: {
@@ -75,7 +75,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'tapas-san-lorenzo', name: 'Las Tapas de San Lorenzo', img: tapas, place: 'Valencia',
+    id: 'tapas-san-lorenzo', opt: 0, name: 'Las Tapas de San Lorenzo', img: tapas, place: 'Valencia',
     kind: { es: 'Cervecería', va: 'Cerveseria', en: 'Tapas bar' },
     items: ['software', 'cashlogy', 'printers'],
     text: {
@@ -85,7 +85,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'a-mi-aire', name: 'A Mi Aire Gastro Bar', img: amiaire, place: 'Calpe',
+    id: 'a-mi-aire', opt: 0, name: 'A Mi Aire Gastro Bar', img: amiaire, place: 'Calpe',
     kind: { es: 'Gastrobar', va: 'Gastrobar', en: 'Gastrobar' },
     items: ['cashlogy'],
     text: {
@@ -95,7 +95,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'friends', name: 'Friends', img: friends, place: 'Segorbe',
+    id: 'friends', opt: 0, name: 'Friends', img: friends, place: 'Segorbe',
     kind: { es: 'Pub', va: 'Pub', en: 'Pub' },
     items: ['tpv', 'comanderas'],
     text: {
@@ -105,7 +105,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'los-batanes', name: 'Los Batanes', img: batanes,
+    id: 'los-batanes', opt: 3, name: 'Los Batanes', img: batanes,
     kind: { es: 'Tienda gourmet', va: 'Botiga gurmet', en: 'Gourmet shop' },
     items: ['software', 'web', 'loyalty', 'cashlogy'],
     text: {
@@ -115,7 +115,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'el-globo', name: 'Ferretería El Globo', img: globo, place: 'Valencia',
+    id: 'el-globo', opt: 3, name: 'Ferretería El Globo', img: globo, place: 'Valencia',
     kind: { es: 'Comercio desde 1878', va: 'Comerç des de 1878', en: 'Shop since 1878' },
     items: ['software', 'training'],
     text: {
@@ -125,7 +125,7 @@ export const CASES: Case[] = [
     },
   },
   {
-    id: 'madlab', name: 'MadLab', img: madlab, place: 'Zaragoza',
+    id: 'madlab', opt: 4, name: 'MadLab', img: madlab, place: 'Zaragoza',
     kind: { es: 'Centro de ocio', va: 'Centre d’oci', en: 'Leisure centre' },
     items: ['software', 'training'],
     text: {

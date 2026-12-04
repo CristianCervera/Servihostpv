@@ -1,9 +1,12 @@
 ---
 // Hero: copy on the left, the live countertop terminal on the right with glass cards that react to it.
 import Comandera from './Comandera.astro';
+import { Image } from 'astro:assets';
+import { CASES } from '../../i18n/cases';
 import { useT } from '../../i18n/ui';
 const { lang, t } = useT(Astro.url);
 const h = t.hero;
+const faces = ['mamma-nostra', 'casa-jeronimo', 'alymar', 'friends'].map((id) => CASES.find((c) => c.id === id)!);
 const startSales = lang === 'en' ? '€2,388.10' : '2.388,10 €';
 ---
 
@@ -18,7 +21,11 @@ const startSales = lang === 'en' ? '€2,388.10' : '2.388,10 €';
       <a class="pill !min-h-[52px] !px-[26px]" href="#demo">{h.cta}</a>
       <a class="pill pill-light glass !min-h-[52px] !px-[26px]" href="tel:+34633748236">📞 633 748 236</a>
     </div>
-    <p class="mt-8 text-[14px] text-grey">👉 {h.tryIt}</p>
+    <a class="ha-proof" href="#casos">
+      <span class="ha-faces" aria-hidden="true">{faces.map((f) => <Image src={f.img} alt="" width={88} height={88} style={f.pos ? `object-position:${f.pos}` : undefined} />)}</span>
+      <span><b>{faces.slice(0, 3).map((f) => f.name).join(', ')}</b> {h.proof} <span class="ha-proof-link">{h.proofLink} ›</span></span>
+    </a>
+    <p class="mt-6 text-[14px] text-grey">👉 {h.tryIt}</p>
   </div>
 
   <div class="ha-visual">
@@ -34,6 +41,13 @@ const startSales = lang === 'en' ? '€2,388.10' : '2.388,10 €';
 <style>
   .ha { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(24px, 4vw, 64px); align-items: center; min-height: calc(100svh - 84px); padding-block: 40px 80px; }
   .ha-visual { position: relative; }
+  .ha-proof { display: flex; align-items: center; gap: 14px; margin-top: 28px; max-width: 46ch; font-size: 15px; line-height: 1.4; color: var(--color-grey); text-align: left; }
+  .ha-proof b { color: var(--color-ink); font-weight: 700; }
+  .ha-proof-link { color: var(--color-red-hi); font-weight: 600; white-space: nowrap; }
+  .ha-faces { display: flex; flex: none; }
+  .ha-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 4px 12px -4px rgba(40, 30, 80, 0.3); }
+  .ha-faces img + img { margin-left: -14px; }
+  @media (hover: hover) and (pointer: fine) { .ha-proof:hover .ha-proof-link { text-decoration: underline; } }
   .ha-bezel { padding: 12px; border-radius: 24px; background: #0d0d0e; box-shadow: inset 0 0 0 1px #3a3a3c, 0 50px 90px -30px rgba(40, 30, 80, 0.45); }
   .ha-bezel :global(.screen) { border-radius: 12px; }
   .ha-stand { display: flex; flex-direction: column; align-items: center; }
@@ -57,7 +71,7 @@ const startSales = lang === 'en' ? '€2,388.10' : '2.388,10 €';
   }
   @media (max-width: 1023px) {
     .ha { grid-template-columns: 1fr; min-height: 0; text-align: center; }
-    .ha-copy p, .ha-copy div { margin-inline: auto; justify-content: center; }
+    .ha-copy p, .ha-copy div, .ha-proof { margin-inline: auto; justify-content: center; }
     .ha-sent { left: 8px; bottom: -24px; } .ha-sales { right: 8px; top: -70px; }
     .ha-visual { margin-top: 70px; }
   }

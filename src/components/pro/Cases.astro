@@ -29,12 +29,25 @@ const c = t.cases;
           <h3 class="mt-1 text-[22px] font-extrabold leading-[1.15] tracking-[-0.02em]">{k.name}</h3>
           <p class="mt-3 text-[16px] leading-[1.5] text-grey">{k.text[lang]}</p>
           <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">{k.items.map((it) => <li class="cs-tag">{ITEMS[it][lang]}</li>)}</ul>
+          <a class="pill mt-5 self-start !min-h-[44px] !px-5 !text-[15px]" href="#demo" data-case-cta={k.name} data-case-opt={k.opt} aria-label={`${c.ctaAria} ${k.name}`}>{c.cta}</a>
         </div>
       </li>
     ))}
   </ul>
 
-  <p class="wrap mt-8"><a class="more" href="https://www.instagram.com/servihost_tpv/" rel="noopener" target="_blank">{c.insta} · @servihost_tpv</a></p>
+  <div class="wrap mt-6">
+    <div class="cs-next glass" data-rise>
+      <div>
+        <h3 class="text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{c.nextTitle}</h3>
+        <p class="mt-2 max-w-[48ch] text-grey">{c.nextText}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="pill !min-h-[52px] !px-[26px]" href="#demo">{c.nextBtn}</a>
+        <a class="pill pill-light glass !min-h-[52px] !px-[22px]" href="tel:+34633088505">📞 633 088 505</a>
+      </div>
+    </div>
+    <p class="mt-6"><a class="more" href="https://www.instagram.com/servihost_tpv/" rel="noopener" target="_blank">{c.insta} · @servihost_tpv</a></p>
+  </div>
 </section>
 
 <style>
@@ -46,6 +59,7 @@ const c = t.cases;
   .cs-card { flex: none; width: min(380px, 82vw); display: flex; flex-direction: column; overflow: hidden; border-radius: 30px; scroll-snap-align: start; }
   .cs-img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
   .cs-body { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+  .cs-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: clamp(24px, 4vw, 40px); border-radius: 32px; }
   .cs-tag { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(20, 21, 26, 0.08); font-size: 13px; font-weight: 600; }
   .cs-arrow { width: 52px; height: 52px; border-radius: 50%; font-size: 28px; line-height: 1; color: var(--color-ink); transition: transform 140ms var(--ease-out), opacity 200ms; }
   .cs-arrow:disabled { opacity: 0.35; }

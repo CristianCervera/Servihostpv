@@ -1,0 +1,40 @@
+---
+// Phones only: call and book a demo always one tap away. Hidden at the top of the page and over the demo form.
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+---
+
+<div class="mbar glass" data-mbar aria-hidden="true">
+  <a class="pill pill-light !min-h-[48px] flex-1 !px-4" href="tel:+34633088505" tabindex="-1">📞 {t.demo.call}</a>
+  <a class="pill !min-h-[48px] flex-[1.4] !px-4" href="#demo" tabindex="-1">{t.nav.demo}</a>
+</div>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 767px) {
+    .mbar {
+      position: fixed; z-index: 60; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+      display: flex; gap: 8px; padding: 6px; border-radius: 999px;
+      transform: translateY(140%); transition: transform 350ms var(--ease-out);
+    }
+    .mbar.is-on { transform: none; }
+    :global(footer) { padding-bottom: 80px; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mbar]');
+  const demo = document.querySelector('#demo');
+  if (bar) {
+    let pastHero = false;
+    let onDemo = false;
+    const show = () => {
+      const on = pastHero && !onDemo;
+      bar.classList.toggle('is-on', on);
+      bar.setAttribute('aria-hidden', String(!on));
+      bar.querySelectorAll('a').forEach((a) => (a.tabIndex = on ? 0 : -1));
+    };
+    window.addEventListener('scroll', () => { pastHero = scrollY > innerHeight * 0.8; show(); }, { passive: true });
+    if (demo) new IntersectionObserver(([e]) => { onDemo = e.isIntersecting; show(); }, { threshold: 0.15 }).observe(demo);
+  }
+</script>
