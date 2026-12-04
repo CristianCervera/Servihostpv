@@ -1,0 +1,130 @@
+---
+// Delivery apps inside the POS: a live screen where Glovo, Uber Eats and Deliveroo orders keep arriving and go to the kitchen.
+import { useT, money } from '../../i18n/ui';
+const { lang, t } = useT(Astro.url);
+const d = t.delivery;
+
+type Brand = 'glovo' | 'uber' | 'deliveroo';
+const BRAND: Record<Brand, string> = { glovo: 'Glovo', uber: 'Uber Eats', deliveroo: 'Deliveroo' };
+// Dish names are data, the same in every language (like the demo comandera).
+const orders: { brand: Brand; code: string; lines: string[]; total: number; at: string }[] = [
+  { brand: 'glovo', code: 'R-8841', lines: ['2 × Fideuà', '1 × Calamar'], total: 35.5, at: '13:52' },
+  { brand: 'uber', code: 'UE-2207', lines: ['1 × Paella valenciana', '2 × Bravas'], total: 25, at: '13:58' },
+  { brand: 'deliveroo', code: 'DR-5513', lines: ['3 × Bocadillo brascada', '1 × Horchata'], total: 22.3, at: '14:03' },
+  { brand: 'glovo', code: 'R-8842', lines: ['1 × Arroz a banda', '1 × Ensaladilla'], total: 18.5, at: '14:06' },
+  { brand: 'uber', code: 'UE-2208', lines: ['2 × Esgarraet', '1 × Sepia'], total: 26, at: '14:10' },
+  { brand: 'deliveroo', code: 'DR-5514', lines: ['1 × Senyoret', '1 × All i pebre'], total: 27, at: '14:14' },
+];
+const start: Record<Brand, number> = { glovo: 14, uber: 9, deliveroo: 7 };
+---
+
+<section id="delivery" class="dv wrap-wide pt-[clamp(100px,12vw,180px)]" aria-labelledby="dv-title">
+  <div class="dv-copy">
+    <span class="chip glass" data-rise>🛵 {d.chip}</span>
+    <h2 id="dv-title" class="mt-4 text-title" data-rise>{d.title[0]} <span class="grad">{d.title[1]}</span></h2>
+    <p class="mt-5 max-w-[46ch] text-lead text-grey" data-rise style="--i:1">{d.lead}</p>
+    <ul class="mt-8 grid gap-3">
+      {d.perks.map(([h, p], i) => (
+        <li class="dv-perk glass" data-rise style={`--i:${i}`}>
+          <span class="dv-check" aria-hidden="true">✓</span>
+          <div><strong>{h}</strong> <span class="text-grey">{p}</span></div>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-[15px] text-grey">{d.web}</p>
+    <a class="pill mt-8 !min-h-[52px] !px-[26px]" href="#demo" data-case-cta={d.ctaRef} data-case-opt="2" data-note={d.ctaNote}>{d.cta}</a>
+  </div>
+
+  <div class="dv-screen" role="img" aria-label={d.screenAria}>
+    <div class="dv-top">
+      <span class="font-semibold text-white">{d.screen}</span>
+      <span class="dv-counts">
+        {(Object.keys(BRAND) as Brand[]).map((b) => <span class={`dv-count b-${b}`}>{BRAND[b]} <b data-count-brand={b}>{start[b]}</b></span>)}
+        <span class="text-[#a1a1a6]">{d.today}</span>
+      </span>
+    </div>
+    <ul class="dv-list" data-dv data-new={d.isNew} data-kitchen={d.inKitchen}>
+      {orders.map((o, i) => (
+        <li class:list={['dv-order', { 'is-hidden': i >= 4 }]} data-brand={o.brand}>
+          <span class={`dv-brand b-${o.brand}`}>{BRAND[o.brand]}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-3"><b>#{o.code}</b><span class="tabular-nums">{money(lang, o.total)}</span></div>
+            <div class="dv-lines">{o.lines.join(' · ')}</div>
+            <div class="dv-meta">{d.pickup} {o.at}</div>
+          </div>
+          <span class:list={['dv-status', { 'is-new': i === 0 }]} data-status>{i === 0 ? d.isNew : d.inKitchen}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dv { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .dv-perk { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: 22px; font-size: 16px; line-height: 1.45; }
+  .dv-perk strong { color: var(--color-ink); }
+  .dv-check { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: #30c45a; color: #fff; font-size: 13px; font-weight: 800; }
+
+  .dv-screen { border-radius: 28px; background: #0b0b0c; border: 10px solid #1a1a1d; box-shadow: inset 0 0 0 1px #2c2c2e, 0 50px 90px -30px rgba(40, 30, 80, 0.45); overflow: hidden; }
+  .dv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; font-size: 14px; }
+  .dv-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+  .dv-count { padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .dv-count b { font-variant-numeric: tabular-nums; }
+  .dv-list { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; min-height: 452px; }
+  .dv-order { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: #1d1d1f; color: #f5f5f7; font-size: 15px; }
+  .dv-order.is-hidden { display: none; }
+  .dv-order.is-in { animation: dv-in 600ms var(--ease-out) both; }
+  @keyframes dv-in { from { opacity: 0; transform: translateY(-14px) scale(0.98); } }
+  .dv-brand { flex: none; display: grid; place-items: center; width: 92px; min-height: 40px; padding: 0 8px; border-radius: 12px; font-size: 13px; font-weight: 800; text-align: center; }
+  .b-glovo { background: #ffc244; color: #1d1d1f; }
+  .b-uber { background: #06c167; color: #0b0b0c; }
+  .b-deliveroo { background: #00ccbc; color: #0b0b0c; }
+  .dv-lines { margin-top: 2px; color: #d2d2d7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dv-meta { margin-top: 2px; font-size: 13px; color: #8e8e93; }
+  .dv-status { flex: none; padding: 6px 10px; border-radius: 999px; background: #2c2c2e; color: #a1a1a6; font-size: 12px; font-weight: 700; }
+  .dv-status.is-new { background: #ff453a; color: #fff; }
+  @media (prefers-reduced-motion: no-preference) { .dv-status.is-new { animation: dv-ping 1.2s ease-in-out 2; } }
+  @keyframes dv-ping { 50% { transform: scale(1.08); } }
+
+  @media (max-width: 1023px) { .dv { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .dv-brand { width: 74px; font-size: 12px; }
+    .dv-order { gap: 10px; padding: 12px; font-size: 14px; }
+    .dv-list { min-height: 0; }
+  }
+</style>
+
+<script>
+  // New orders keep dropping in at the top; the previous "new" one moves on to the kitchen.
+  const list = document.querySelector<HTMLElement>('[data-dv]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (list && !reduce) {
+    const isNew = list.dataset.new!;
+    const inKitchen = list.dataset.kitchen!;
+    const VISIBLE = 4;
+    let timer: number | undefined;
+    const tick = () => {
+      const items = [...list.querySelectorAll<HTMLElement>('.dv-order')];
+      const next = items.find((li) => li.classList.contains('is-hidden'))!;
+      items.forEach((li) => {
+        const st = li.querySelector<HTMLElement>('[data-status]')!;
+        st.classList.remove('is-new');
+        st.textContent = inKitchen;
+      });
+      list.prepend(next);
+      next.classList.remove('is-hidden', 'is-in');
+      void next.offsetWidth;
+      next.classList.add('is-in');
+      const st = next.querySelector<HTMLElement>('[data-status]')!;
+      st.classList.add('is-new');
+      st.textContent = isNew;
+      const count = document.querySelector<HTMLElement>(`[data-count-brand="${next.dataset.brand}"]`);
+      if (count) count.textContent = String(+count.textContent! + 1);
+      [...list.querySelectorAll<HTMLElement>('.dv-order')].slice(VISIBLE).forEach((li) => li.classList.add('is-hidden'));
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(tick, 2600);
+    }, { threshold: 0.3 }).observe(list);
+  }
+</script>

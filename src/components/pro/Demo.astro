@@ -72,7 +72,7 @@ const d = t.demo;
       a.addEventListener('click', () => {
         ref.value = a.dataset.caseCta!;
         biz.selectedIndex = +a.dataset.caseOpt!;
-        note.textContent = L.demo.like.replace('{name}', ref.value);
+        note.textContent = a.dataset.note ?? L.demo.like.replace('{name}', ref.value);
         note.hidden = false;
         setTimeout(() => form.querySelector<HTMLInputElement>('#f-name')!.focus({ preventScroll: true }), 900);
       }),
