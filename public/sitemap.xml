@@ -30,4 +30,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://servihostpv.com/politica-privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://servihostpv.com/politica-privacidad/" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://servihostpv.com/va/politica-privacitat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://servihostpv.com/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://servihostpv.com/politica-privacidad/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://servihostpv.com/va/politica-privacitat/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://servihostpv.com/politica-privacidad/" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://servihostpv.com/va/politica-privacitat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://servihostpv.com/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://servihostpv.com/politica-privacidad/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://servihostpv.com/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://servihostpv.com/politica-privacidad/" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://servihostpv.com/va/politica-privacitat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://servihostpv.com/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://servihostpv.com/politica-privacidad/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

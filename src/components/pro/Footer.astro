@@ -1,12 +1,18 @@
 ---
-import { useT } from '../../i18n/ui';
-const { t } = useT(Astro.url);
+import { useT, PATHS } from '../../i18n/ui';
+import { PRIVACY_PATHS } from '../../i18n/privacy';
+interface Props {
+  /** True on pages other than the home, so section links lead back to it. */
+  away?: boolean;
+}
+const { lang, t } = useT(Astro.url);
+const b = Astro.props.away ? PATHS[lang] : '';
 const f = t.footer;
 const hrefs = [
-  ['#top', '#comanda', '#cocina', '#comanda'],
-  ['#cajones', '#cajones', '#cajones'],
-  ['#hardware', '#hardware', '#hardware'],
-  ['#clientes', '#demo', 'https://servihostpv.com/politica-privacidad/'],
+  [b + '#top', b + '#comanda', b + '#cocina', b + '#comanda'],
+  [b + '#cajones', b + '#cajones', b + '#cajones'],
+  [b + '#hardware', b + '#hardware', b + '#hardware'],
+  [b + '#clientes', b + '#demo', PRIVACY_PATHS[lang]],
 ];
 const cols = f.cols.map(([title, labels], c) => ({ title, links: labels.map((l, k) => [l, hrefs[c][k]]) }));
 ---

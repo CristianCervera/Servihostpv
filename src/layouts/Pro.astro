@@ -1,14 +1,21 @@
 ---
 import '../styles/pro.css';
 
-import { useT, LANGS, PATHS, HTML_LANG, HREFLANG, OG_LOCALE } from '../i18n/ui';
+import { useT, LANGS, PATHS, HTML_LANG, HREFLANG, OG_LOCALE, type Lang } from '../i18n/ui';
 
+interface Props {
+  /** Another page than the home: its own title, description and URL in each language. */
+  page?: { title: string; description: string; paths: Record<Lang, string> };
+}
+const { page } = Astro.props;
 const { lang, t } = useT(Astro.url);
-const { title, description } = t.meta;
+const { title, description } = page ?? t.meta;
+const paths = page?.paths ?? PATHS;
+const isHome = !page;
 const site = Astro.site!;
-const canonical = new URL(PATHS[lang], site).href;
+const canonical = new URL(paths[lang], site).href;
 const ogImage = new URL(lang === 'es' ? '/og.jpg' : `/og-${lang}.jpg`, site).href;
-const alternates = LANGS.map((l) => ({ hreflang: HREFLANG[l], href: new URL(PATHS[l], site).href }));
+const alternates = LANGS.map((l) => ({ hreflang: HREFLANG[l], href: new URL(paths[l], site).href }));
 // Strings the interactive parts need in the browser.
 const client = { lang, hero: t.hero, comandera: t.comandera, highlights: t.highlights, kitchen: t.kitchen, demo: t.demo };
 
@@ -61,12 +68,12 @@ const schema = {
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.es, site).href} />
     <meta name="geo.region" content="ES-V" />
     <meta name="geo.placename" content="Valencia" />
     <meta property="og:locale" content={OG_LOCALE[lang]} />
     {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isHome ? 'website' : 'article'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -89,7 +96,7 @@ const schema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    {lang === 'es' && (
+    {isHome && lang === 'es' && (
       <script is:inline>
         // First visit to the Spanish home: send Valencian/Catalan browsers to /va/ and any other non-Spanish one to /en/.
         // A choice made in the language menu (localStorage) always wins; search engines are never redirected.

@@ -1,0 +1,54 @@
+---
+// The privacy policy page; each language's route renders it and the text follows the URL.
+import Pro from '../../layouts/Pro.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { useT, PATHS } from '../../i18n/ui';
+import { privacy, PRIVACY_PATHS } from '../../i18n/privacy';
+
+const { lang } = useT(Astro.url);
+const d = privacy[lang];
+const pending = (v: string) => v.startsWith('[');
+---
+
+<Pro page={{ title: d.title, description: d.description, paths: PRIVACY_PATHS }}>
+  <Nav paths={PRIVACY_PATHS} />
+  <main id="main" class="wrap pb-[clamp(60px,8vw,120px)] pt-[clamp(48px,7vw,96px)]">
+    <article class="legal glass mx-auto max-w-[820px] rounded-[36px] p-[clamp(24px,5vw,56px)]">
+      <h1 class="text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.045em]">{d.title.split(' | ')[0]}</h1>
+      <p class="mt-3 text-[15px] text-grey">{d.updated}</p>
+      <p class="mt-6 text-[1.125rem] leading-[1.6]">{d.intro}</p>
+      <dl class="owner mt-8">
+        {d.owner.map(([k, v]) => (
+          <div><dt>{k}</dt><dd>{pending(v) ? <mark>{v}</mark> : v}</dd></div>
+        ))}
+      </dl>
+      {d.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.ul && <ul>{s.ul.map((li) => <li set:html={li} />)}</ul>}
+          {s.p?.map((p) => <p set:html={p} />)}
+        </section>
+      ))}
+      <a class="pill mt-12" href={PATHS[lang]}>{d.back}</a>
+    </article>
+  </main>
+  <Footer away />
+</Pro>
+
+<style>
+  .legal { color: var(--color-ink); }
+  .owner { display: grid; gap: 1px; overflow: hidden; border-radius: 20px; background: rgba(20, 21, 26, 0.08); }
+  .owner div { display: grid; grid-template-columns: minmax(110px, 30%) 1fr; gap: 16px; padding: 12px 18px; background: rgba(255, 255, 255, 0.7); }
+  .owner dt { color: var(--color-grey); font-size: 15px; }
+  .owner dd { font-weight: 600; overflow-wrap: anywhere; }
+  .owner mark { background: #ffe58a; border-radius: 6px; padding: 0 6px; }
+  .legal section { margin-top: 40px; }
+  .legal h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; }
+  .legal p, .legal li { margin-top: 12px; line-height: 1.65; color: #353844; }
+  .legal ul { padding-left: 1.25em; list-style: disc; }
+  .legal li::marker { color: var(--color-red); }
+  .legal :global(a:not(.pill)) { color: var(--color-red-hi); text-decoration: underline; text-underline-offset: 3px; }
+  .legal :global(strong) { color: var(--color-ink); }
+  @media (max-width: 520px) { .owner div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
