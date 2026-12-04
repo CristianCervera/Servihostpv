@@ -1,21 +1,37 @@
 ---
-// Phones only: call and book a demo always one tap away. Hidden at the top of the page and over the demo form.
+// Always one tap from a lead. Phones: a bottom bar with call, WhatsApp and demo.
+// Desktop: a floating WhatsApp button. Both stay hidden at the top of the page and over the demo form.
 import { useT } from '../../i18n/ui';
 const { t } = useT(Astro.url);
+const wa = 'https://wa.me/34633748236';
+const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.9 12.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
 ---
 
-<div class="mbar glass" data-mbar aria-hidden="true">
-  <a class="pill pill-light !min-h-[48px] flex-1 !px-4" href="tel:+34633088505" tabindex="-1">📞 {t.demo.call}</a>
-  <a class="pill !min-h-[48px] flex-[1.4] !px-4" href="#demo" tabindex="-1">{t.nav.demo}</a>
+<div class="mbar glass" data-cta-dock aria-hidden="true">
+  <a class="mbar-call" href="tel:+34633088505" tabindex="-1" aria-label={t.demo.call}>📞</a>
+  <a class="mbar-wa" href={wa} rel="noopener" target="_blank" tabindex="-1"><Fragment set:html={icon} />WhatsApp</a>
+  <a class="pill !min-h-[48px] flex-1 !px-4" href="#demo" tabindex="-1">{t.nav.demo}</a>
 </div>
 
+<a class="wa-float" href={wa} rel="noopener" target="_blank" data-cta-dock aria-hidden="true" tabindex="-1"><Fragment set:html={icon} /><span>{t.demo.wa}</span></a>
+
 <style>
+  .mbar, .wa-float { transition: transform 350ms var(--ease-out), opacity 300ms; }
   .mbar { display: none; }
+  .mbar-call { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: #fff; font-size: 20px; }
+  .mbar-wa, .wa-float { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 700; }
+  .mbar-wa { flex: 1; min-height: 48px; padding: 0 14px; font-size: 15px; }
+  .wa-float {
+    position: fixed; z-index: 60; right: 24px; bottom: 24px; min-height: 56px; padding: 0 22px 0 18px; font-size: 16px;
+    box-shadow: 0 14px 30px -10px rgba(18, 140, 70, 0.6); opacity: 0; transform: translateY(20px); pointer-events: none;
+  }
+  .wa-float.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  @media (hover: hover) and (pointer: fine) { .wa-float:hover { background: #1fb85a; } }
   @media (max-width: 767px) {
+    .wa-float { display: none; }
     .mbar {
       position: fixed; z-index: 60; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
-      display: flex; gap: 8px; padding: 6px; border-radius: 999px;
-      transform: translateY(140%); transition: transform 350ms var(--ease-out);
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px; transform: translateY(140%);
     }
     .mbar.is-on { transform: none; }
     :global(footer) { padding-bottom: 80px; }
@@ -23,16 +39,19 @@ const { t } = useT(Astro.url);
 </style>
 
 <script>
-  const bar = document.querySelector<HTMLElement>('[data-mbar]');
+  const docks = [...document.querySelectorAll<HTMLElement>('[data-cta-dock]')];
   const demo = document.querySelector('#demo');
-  if (bar) {
+  if (docks.length) {
     let pastHero = false;
     let onDemo = false;
     const show = () => {
       const on = pastHero && !onDemo;
-      bar.classList.toggle('is-on', on);
-      bar.setAttribute('aria-hidden', String(!on));
-      bar.querySelectorAll('a').forEach((a) => (a.tabIndex = on ? 0 : -1));
+      for (const el of docks) {
+        el.classList.toggle('is-on', on);
+        el.setAttribute('aria-hidden', String(!on));
+        const links = el.matches('a') ? [el] : [...el.querySelectorAll('a')];
+        links.forEach((a) => (a.tabIndex = on ? 0 : -1));
+      }
     };
     window.addEventListener('scroll', () => { pastHero = scrollY > innerHeight * 0.8; show(); }, { passive: true });
     if (demo) new IntersectionObserver(([e]) => { onDemo = e.isIntersecting; show(); }, { threshold: 0.15 }).observe(demo);

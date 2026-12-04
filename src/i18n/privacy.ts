@@ -35,7 +35,7 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Quién es el responsable', p: ['El responsable del tratamiento de tus datos es el titular indicado arriba, que comercializa sus servicios con el nombre SERVIHOST TPV. Puedes escribirnos sobre cualquier asunto de privacidad a ' + mail + '.'] },
       { h: '2. Qué datos tratamos y de dónde salen', ul: [
-        '<strong>Solicitudes de demo e información.</strong> El formulario de esta web no envía nada a nuestros servidores: abre tu programa de correo con un mensaje preparado. Solo recibimos tus datos si decides enviar ese correo. Normalmente son tu nombre, tu teléfono, tu email y el tipo de negocio.',
+        '<strong>Solicitudes de demo e información.</strong> El formulario de esta web no envía nada a nuestros servidores: abre WhatsApp (o tu programa de correo, si lo eliges) con un mensaje preparado. Solo recibimos tus datos si decides enviar ese mensaje. Normalmente son tu nombre, tu teléfono, tu email y el tipo de negocio.',
         '<strong>Llamadas, correos y WhatsApp.</strong> Los datos que nos des al contactarnos: nombre, teléfono, email, nombre del establecimiento y lo que nos cuentes sobre tu consulta.',
         '<strong>Datos técnicos de la visita.</strong> Como cualquier web, el servidor que la aloja recibe tu dirección IP, el navegador y la página que pides, para poder enviártela y protegerla de ataques. No los usamos para identificarte ni para hacer perfiles.',
       ] },
@@ -54,7 +54,7 @@ export const privacy: Record<Lang, Doc> = {
       ], ul: [
         '<strong>Cloudflare, Inc.</strong>, que aloja y sirve esta web.',
         '<strong>Google</strong>, que sirve la tipografía de la web (Google Fonts). Para enviártela, tu navegador se conecta a sus servidores y les comunica tu dirección IP.',
-        'Nuestro proveedor de correo electrónico, si nos escribes.',
+        'Nuestro proveedor de correo electrónico, si nos escribes por email, y <strong>WhatsApp Ireland Limited</strong> (Meta), si nos escribes por WhatsApp.',
         'Si te haces cliente, el fabricante del software o del equipo contratado cuando sea necesario para darte soporte, y las administraciones públicas cuando la ley lo exija.',
       ] },
       { h: '6. Transferencias fuera del Espacio Económico Europeo', p: ['Cloudflare y Google son empresas de Estados Unidos y pueden tratar datos técnicos (como la dirección IP) fuera de la Unión Europea. Ambas están adheridas al Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea considera que ofrece un nivel de protección adecuado, y aplican además las cláusulas contractuales tipo aprobadas por la Comisión.'] },
@@ -80,7 +80,7 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Qui és el responsable', p: ['El responsable del tractament de les teues dades és el titular indicat més amunt, que comercialitza els seus servicis amb el nom SERVIHOST TPV. Pots escriure’ns sobre qualsevol assumpte de privacitat a ' + mail + '.'] },
       { h: '2. Quines dades tractem i d’on ixen', ul: [
-        '<strong>Sol·licituds de demo i d’informació.</strong> El formulari d’esta web no envia res als nostres servidors: obri el teu programa de correu amb un missatge preparat. Només rebem les teues dades si decidixes enviar eixe correu. Normalment són el teu nom, el teu telèfon, el teu correu i el tipus de negoci.',
+        '<strong>Sol·licituds de demo i d’informació.</strong> El formulari d’esta web no envia res als nostres servidors: obri WhatsApp (o el teu programa de correu, si el tries) amb un missatge preparat. Només rebem les teues dades si decidixes enviar eixe missatge. Normalment són el teu nom, el teu telèfon, el teu correu i el tipus de negoci.',
         '<strong>Telefonades, correus i WhatsApp.</strong> Les dades que ens dones quan contactes amb nosaltres: nom, telèfon, correu, nom de l’establiment i el que ens contes sobre la teua consulta.',
         '<strong>Dades tècniques de la visita.</strong> Com qualsevol web, el servidor que l’allotja rep la teua adreça IP, el navegador i la pàgina que demanes, per a poder enviar-te-la i protegir-la d’atacs. No les utilitzem per a identificar-te ni per a fer perfils.',
       ] },
@@ -99,7 +99,7 @@ export const privacy: Record<Lang, Doc> = {
       ], ul: [
         '<strong>Cloudflare, Inc.</strong>, que allotja i servix esta web.',
         '<strong>Google</strong>, que servix la tipografia de la web (Google Fonts). Per a enviar-te-la, el teu navegador es connecta als seus servidors i els comunica la teua adreça IP.',
-        'El nostre proveïdor de correu electrònic, si ens escrius.',
+        'El nostre proveïdor de correu electrònic, si ens escrius per correu, i <strong>WhatsApp Ireland Limited</strong> (Meta), si ens escrius per WhatsApp.',
         'Si et fas client, el fabricant del programari o de l’equip contractat quan siga necessari per a donar-te suport, i les administracions públiques quan la llei ho exigisca.',
       ] },
       { h: '6. Transferències fora de l’Espai Econòmic Europeu', p: ['Cloudflare i Google són empreses dels Estats Units i poden tractar dades tècniques (com l’adreça IP) fora de la Unió Europea. Totes dues estan adherides al Marc de Privacitat de Dades UE-EUA, que la Comissió Europea considera que oferix un nivell de protecció adequat, i apliquen a més les clàusules contractuals tipus aprovades per la Comissió.'] },
@@ -125,7 +125,7 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Who is responsible', p: ['The controller of your data is the owner shown above, which trades as SERVIHOST TPV. You can write to us about any privacy matter at ' + mail + '.'] },
       { h: '2. What data we process and where it comes from', ul: [
-        '<strong>Demo and information requests.</strong> The form on this website does not send anything to our servers: it opens your email app with a message ready to send. We only receive your data if you choose to send that email. It is usually your name, phone number, email and type of business.',
+        '<strong>Demo and information requests.</strong> The form on this website does not send anything to our servers: it opens WhatsApp (or your email app, if you choose) with a message ready to send. We only receive your data if you choose to send that message. It is usually your name, phone number, email and type of business.',
         '<strong>Calls, emails and WhatsApp.</strong> The data you give us when you contact us: name, phone number, email, the name of your venue and what you tell us about your enquiry.',
         '<strong>Technical data from your visit.</strong> Like any website, the server that hosts it receives your IP address, browser and the page you request, so that it can send it to you and protect it from attacks. We do not use this data to identify you or build profiles.',
       ] },
@@ -144,7 +144,7 @@ export const privacy: Record<Lang, Doc> = {
       ], ul: [
         '<strong>Cloudflare, Inc.</strong>, which hosts and serves this website.',
         '<strong>Google</strong>, which serves the website’s typeface (Google Fonts). To deliver it, your browser connects to Google’s servers and shares your IP address with them.',
-        'Our email provider, if you write to us.',
+        'Our email provider, if you email us, and <strong>WhatsApp Ireland Limited</strong> (Meta), if you message us on WhatsApp.',
         'If you become a client, the maker of the software or equipment you hire when needed to support you, and public authorities when the law requires it.',
       ] },
       { h: '6. Transfers outside the European Economic Area', p: ['Cloudflare and Google are US companies and may process technical data (such as your IP address) outside the European Union. Both are certified under the EU-US Data Privacy Framework, which the European Commission considers to provide an adequate level of protection, and they also apply the standard contractual clauses approved by the Commission.'] },
