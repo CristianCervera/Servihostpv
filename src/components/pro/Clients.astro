@@ -1,12 +1,14 @@
 ---
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
 const rowA = ['Restaurante La Sirena', 'Las Tapas de San Lorenzo', 'Casa Jerónimo', 'Hotel Tent Granada', 'Mamma Nostra Calpe', 'Street Food by Chema Soler', 'Friends Segorbe'];
 const rowB = ['Juguettos', 'Ferretería El Globo', 'MadLab Zaragoza', 'Los Batanes', 'Pollos Asados Alymar', 'A Mi Aire Gastro Bar', 'Huerta El Galeón', 'Happy Food España'];
 ---
 
 <section id="clientes" class="overflow-hidden pt-[clamp(100px,12vw,180px)]" aria-labelledby="cli-title">
   <div class="wrap">
-    <h2 id="cli-title" class="max-w-[14ch] text-title" data-rise>Ya cobran con <span class="grad">SERVIHOST.</span></h2>
-    <p class="mt-5 max-w-[44ch] text-lead text-grey" data-rise style="--i:1">Bares, restaurantes, hoteles, tiendas y centros de ocio, de Valencia a Granada.</p>
+    <h2 id="cli-title" class="max-w-[14ch] text-title" data-rise>{t.clients.title[0]} <span class="grad">{t.clients.title[1]}</span></h2>
+    <p class="mt-5 max-w-[44ch] text-lead text-grey" data-rise style="--i:1">{t.clients.lead}</p>
   </div>
 
   <ul class="sr-only">{[...rowA, ...rowB].map((c) => <li>{c}</li>)}</ul>

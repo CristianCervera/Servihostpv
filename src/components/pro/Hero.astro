@@ -1,20 +1,24 @@
 ---
 // Hero: copy on the left, the live countertop terminal on the right with glass cards that react to it.
 import Comandera from './Comandera.astro';
+import { useT } from '../../i18n/ui';
+const { lang, t } = useT(Astro.url);
+const h = t.hero;
+const startSales = lang === 'en' ? '€2,388.10' : '2.388,10 €';
 ---
 
 <section id="top" class="ha wrap-wide" aria-labelledby="hero-title">
   <div class="ha-copy">
     <h1 id="hero-title">
-      <span class="chip glass tracking-normal">✦ Software TPV para hostelería en Valencia</span>{" "}
-      <span class="mt-5 block text-[clamp(3rem,6.2vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">Cobra. <br />Comanda. <br /><span class="grad">Controla.</span></span>
+      <span class="chip glass tracking-normal">✦ {h.chip}</span>{" "}
+      <span class="mt-5 block text-[clamp(3rem,6.2vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">{h.lines[0]} <br />{h.lines[1]} <br /><span class="grad">{h.lines[2]}</span></span>
     </h1>
-    <p class="mt-6 max-w-[44ch] text-[1.2rem] leading-[1.5] text-grey">TPV, comanderas, monitor de cocina y cajones de cobro automático. Instalado y atendido por nosotros desde hace más de 15 años.</p>
+    <p class="mt-6 max-w-[44ch] text-[1.2rem] leading-[1.5] text-grey">{h.lead}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="pill !min-h-[52px] !px-[26px]" href="#demo">Pedir una demo</a>
+      <a class="pill !min-h-[52px] !px-[26px]" href="#demo">{h.cta}</a>
       <a class="pill pill-light glass !min-h-[52px] !px-[26px]" href="tel:+34633748236">📞 633 748 236</a>
     </div>
-    <p class="mt-8 text-[14px] text-grey">👉 Pruébala: toca la carta y envía la comanda.</p>
+    <p class="mt-8 text-[14px] text-grey">👉 {h.tryIt}</p>
   </div>
 
   <div class="ha-visual">
@@ -22,8 +26,8 @@ import Comandera from './Comandera.astro';
       <div class="ha-bezel"><Comandera /></div>
       <div class="ha-stand" aria-hidden="true"><span></span><span></span></div>
     </div>
-    <div class="ha-card ha-sales glass" aria-hidden="true"><small>Ventas de hoy</small><b data-ha-sales>2.388,10 €</b><span>▲ 12%</span></div>
-    <div class="ha-card ha-sent glass" aria-live="polite" data-ha-sent><span class="ha-ok">✓</span><div><b data-ha-title>Copia en la nube</b><small data-ha-sub>hace 20 s</small></div></div>
+    <div class="ha-card ha-sales glass" aria-hidden="true"><small>{h.sales}</small><b data-ha-sales>{startSales}</b><span>▲ 12%</span></div>
+    <div class="ha-card ha-sent glass" aria-live="polite" data-ha-sent><span class="ha-ok">✓</span><div><b data-ha-title>{h.cloud}</b><small data-ha-sub>{h.ago}</small></div></div>
   </div>
 </section>
 
@@ -63,17 +67,17 @@ import Comandera from './Comandera.astro';
 </style>
 
 <script>
+  import { L, fill, eur } from '../../i18n/client';
   const card = document.querySelector<HTMLElement>('[data-ha-sent]');
   const sales = document.querySelector<HTMLElement>('[data-ha-sales]');
   let total = 2388.1;
-  const fmt = (n: number) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(n) + ' €';
   document.addEventListener('comanda', (e) => {
     const { n, sum } = (e as CustomEvent).detail;
     if (!card || !sales) return;
-    card.querySelector('[data-ha-title]')!.textContent = `Comanda #${n} en cocina y barra`;
-    card.querySelector('[data-ha-sub]')!.textContent = 'ahora mismo';
+    card.querySelector('[data-ha-title]')!.textContent = fill(L.hero.sent, { n });
+    card.querySelector('[data-ha-sub]')!.textContent = L.hero.now;
     total += sum;
-    sales.textContent = fmt(total);
+    sales.textContent = eur(total);
     card.classList.add('is-pop');
     setTimeout(() => card.classList.remove('is-pop'), 400);
   });

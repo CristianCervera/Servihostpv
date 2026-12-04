@@ -1,19 +1,22 @@
 ---
-const cols = [
-  { title: 'Hostelería', links: [['Software TPV', '#top'], ['Comanderas Android', '#comanda'], ['Monitor de cocina', '#cocina'], ['Carta digital', '#comanda']] },
-  { title: 'Cobro', links: [['Cashlogy 1500', '#cajones'], ['Glory CI-5', '#cajones'], ['Cashkeeper y Cashguard', '#cajones']] },
-  { title: 'Hardware', links: [['SAM4S Titan 360', '#hardware'], ['SAM4S Forza', '#hardware'], ['Balanzas Dibal', '#hardware']] },
-  { title: 'Empresa', links: [['Clientes', '#clientes'], ['Pedir demo', '#demo'], ['Política de privacidad', 'https://servihostpv.com/politica-privacidad/']] },
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const f = t.footer;
+const hrefs = [
+  ['#top', '#comanda', '#cocina', '#comanda'],
+  ['#cajones', '#cajones', '#cajones'],
+  ['#hardware', '#hardware', '#hardware'],
+  ['#clientes', '#demo', 'https://servihostpv.com/politica-privacidad/'],
 ];
+const cols = f.cols.map(([title, labels], c) => ({ title, links: labels.map((l, k) => [l, hrefs[c][k]]) }));
 ---
 
 <footer class="text-[12px] leading-[1.4] text-grey">
   <div class="wrap py-5">
     <p class="border-b border-ink/10 pb-4">
-      El precio «desde 8 € al día» corresponde a la solución de alquiler de cajones de cobro. Consulta condiciones con nuestro equipo comercial.
-      Cashlogy es una marca de Azkoyen; Glory y CashInfinity, de Glory Ltd.; SAM4S, Dibal, Honeywell, GLOP, Glovo, Uber Eats, Deliveroo, WordPress, Prestashop y Shopify pertenecen a sus respectivos titulares.
+      {f.legal}
     </p>
-    <nav class="grid grid-cols-2 gap-6 py-6 md:grid-cols-4" aria-label="Pie">
+    <nav class="grid grid-cols-2 gap-6 py-6 md:grid-cols-4" aria-label={f.aria}>
       {cols.map((c) => (
         <div>
           <h2 class="font-bold text-ink">{c.title}</h2>
@@ -22,8 +25,8 @@ const cols = [
       ))}
     </nav>
     <div class="flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:justify-between">
-      <p>Copyright © 2026 SERVIHOST Systems. Valencia.</p>
-      <p><a class="hover:underline" href="mailto:info@servihostpv.com">info@servihostpv.com</a> · <a class="hover:underline" href="tel:+34633748236">633 748 236</a> · <a class="hover:underline" href="/v1">Versión anterior</a></p>
+      <p>{f.copyright}</p>
+      <p><a class="hover:underline" href="mailto:info@servihostpv.com">info@servihostpv.com</a> · <a class="hover:underline" href="tel:+34633748236">633 748 236</a> · <a class="hover:underline" href="/v1" hreflang="es">{f.previous}</a></p>
     </div>
   </div>
 </footer>

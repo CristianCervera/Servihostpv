@@ -2,6 +2,9 @@
 // The interactive comandera screen. `phone` stacks it like a handheld; it also stacks on small viewports.
 interface Props { phone?: boolean }
 const { phone = false } = Astro.props;
+import { useT, money } from '../../i18n/ui';
+const { lang, t } = useT(Astro.url);
+const c = t.comandera;
 
 type Dest = 'cocina' | 'barra';
 interface Item { name: string; price: number; dest: Dest }
@@ -53,30 +56,30 @@ const families: { name: string; color: string; items: Item[] }[] = [
   ] },
 ];
 
-const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const eur = (n: number) => money(lang, n);
 const all = families.flatMap((f) => f.items);
 const starter = (['Clóchinas', 'Esgarraet', 'Agua de Valencia'] as const).map((name) => ({ ...all.find((i) => i.name === name)!, qty: 1 }));
 const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 ---
 
-<div class:list={["screen", { "is-phone": phone }]} data-comandera role="group" aria-label="Comandera de prueba: toca productos para añadirlos a la cuenta de la mesa 4">
+<div class:list={["screen", { "is-phone": phone }]} data-comandera role="group" aria-label={c.aria}>
   <div class="ui">
     <div class="ui-top">
-      <span class="font-semibold">Terraza · Mesa 4</span>
-      <span class="ui-dim">Ana · 4 comensales</span>
+      <span class="font-semibold">{c.table}</span>
+      <span class="ui-dim">{c.waiter}</span>
       <span class="tabular-nums" data-clock>13:42</span>
     </div>
     <div class="ui-body">
       <div class="ui-left">
-        <div class="ui-tabs" role="tablist" aria-label="Familias">
+        <div class="ui-tabs" role="tablist" aria-label={c.familiesAria}>
           {families.map((f, i) => (
-            <button type="button" role="tab" class="ui-tab" style={`--fam:${f.color}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`fam-${i}`} id={`tab-${i}`} data-cat={i}>{f.name}</button>
+            <button type="button" role="tab" class="ui-tab" style={`--fam:${f.color}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`fam-${i}`} id={`tab-${i}`} data-cat={i}>{c.families[i]}</button>
           ))}
         </div>
         {families.map((f, i) => (
           <div class="ui-grid" role="tabpanel" id={`fam-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
             {f.items.map((it) => (
-              <button type="button" class="ui-prod" style={`--fam:${f.color}`} data-name={it.name} data-price={it.price} data-dest={it.dest} aria-label={`Añadir ${it.name}, ${eur(it.price)}`}>
+              <button type="button" class="ui-prod" style={`--fam:${f.color}`} data-name={it.name} data-price={it.price} data-dest={it.dest} aria-label={`${c.add} ${it.name}, ${eur(it.price)}`}>
                 <span class="ui-prod-name">{it.name}</span>
                 <span class="ui-prod-price tabular-nums">{eur(it.price)}</span>
               </button>
@@ -86,8 +89,8 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
       </div>
       <div class="ui-ticket">
         <div class="flex items-baseline justify-between">
-          <span class="font-semibold">Cuenta</span>
-          <span class="ui-dim" data-count>{starter.length} líneas</span>
+          <span class="font-semibold">{c.bill}</span>
+          <span class="ui-dim" data-count>{starter.length} {c.lines}</span>
         </div>
         <ul class="ui-lines" data-lines aria-live="polite">
           {starter.map((l) => (
@@ -95,10 +98,10 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
           ))}
         </ul>
         <div class="ui-total">
-          <span>Total</span>
+          <span>{c.total}</span>
           <span class="ui-total-n tabular-nums" data-total>{eur(starterTotal)}</span>
         </div>
-        <button type="button" class="ui-send" data-send>Enviar a cocina y barra</button>
+        <button type="button" class="ui-send" data-send>{c.send}</button>
         <p class="ui-status" data-status role="status"></p>
       </div>
     </div>
@@ -186,10 +189,11 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
 </style>
 
 <script>
+  import { L, fill, eur } from '../../i18n/client';
   // The comandera itself.
   const root = document.querySelector<HTMLElement>('[data-comandera]');
   if (root) {
-    const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    const c = L.comandera;
     type Line = { name: string; price: number; dest: string; qty: number };
     const order = new Map<string, Line>();
     for (const name of ['Clóchinas', 'Esgarraet', 'Agua de Valencia']) {
@@ -203,7 +207,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
     const send = root.querySelector<HTMLButtonElement>('[data-send]')!;
     const printed = document.querySelector<HTMLElement>('[data-printed]');
     const clock = root.querySelector<HTMLElement>('[data-clock]');
-    const now = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    const now = () => new Date().toLocaleTimeString(L.lang === 'en' ? 'en-GB' : 'es-ES', { hour: '2-digit', minute: '2-digit' });
     if (clock) { clock.textContent = now(); setInterval(() => (clock.textContent = now()), 30000); }
 
     const render = () => {
@@ -214,7 +218,7 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.setAttribute('aria-label', `Quitar una unidad de ${l.name}`);
+        btn.setAttribute('aria-label', `${c.remove} ${l.name}`);
         btn.innerHTML = `<span>${l.qty} × ${l.name}</span><span class="tabular-nums">${eur(l.price * l.qty)}</span>`;
         btn.addEventListener('click', () => {
           l.qty -= 1;
@@ -227,11 +231,11 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
       if (!order.size) {
         const li = document.createElement('li');
         li.className = 'ui-dim';
-        li.textContent = 'Mesa sin pedido. Toca un producto.';
+        li.textContent = c.empty;
         lines.append(li);
       }
       total.textContent = eur(sum);
-      count.textContent = `${order.size} ${order.size === 1 ? 'línea' : 'líneas'}`;
+      count.textContent = `${order.size} ${order.size === 1 ? c.line : c.lines}`;
       send.disabled = order.size === 0;
     };
 
@@ -270,13 +274,13 @@ const starterTotal = starter.reduce((s, l) => s + l.price, 0);
         const p = document.createElement('div');
         p.className = 'paper';
         p.innerHTML =
-          `<div style="display:flex;justify-content:space-between;font-weight:600"><span>${dest === 'cocina' ? 'Cocina' : 'Barra'}</span><span>#${n}</span></div>` +
-          `<div style="color:#6e6e73;margin-bottom:6px">Mesa 4 · ${now()}</div>` +
+          `<div style="display:flex;justify-content:space-between;font-weight:600"><span>${dest === 'cocina' ? c.kitchen : c.bar}</span><span>#${n}</span></div>` +
+          `<div style="color:#6e6e73;margin-bottom:6px">${c.tableShort} · ${now()}</div>` +
           byDest[dest].map((l) => `<div>${l.qty} × ${l.name}</div>`).join('');
         printed?.append(p);
       }
       const sum = [...order.values()].reduce((s, l) => s + l.price * l.qty, 0);
-      status.textContent = `Comanda #${n} enviada · ${eur(sum)}`;
+      status.textContent = `${fill(c.sentStatus, { n })} · ${eur(sum)}`;
       root.dispatchEvent(new CustomEvent('comanda', { bubbles: true, detail: { n, sum, lines: Object.fromEntries(Object.entries(byDest).map(([k, v]) => [k, v.map((l) => `${l.qty} × ${l.name}`)])) } }));
       order.clear();
       render();

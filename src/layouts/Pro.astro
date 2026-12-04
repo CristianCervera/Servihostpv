@@ -1,14 +1,16 @@
 ---
 import '../styles/pro.css';
 
-interface Props {
-  title: string;
-  description: string;
-}
-const { title, description } = Astro.props;
+import { useT, LANGS, PATHS, HTML_LANG, HREFLANG, OG_LOCALE } from '../i18n/ui';
+
+const { lang, t } = useT(Astro.url);
+const { title, description } = t.meta;
 const site = Astro.site!;
-const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL('/og.jpg', site).href;
+const canonical = new URL(PATHS[lang], site).href;
+const ogImage = new URL(lang === 'es' ? '/og.jpg' : `/og-${lang}.jpg`, site).href;
+const alternates = LANGS.map((l) => ({ hreflang: HREFLANG[l], href: new URL(PATHS[l], site).href }));
+// Strings the interactive parts need in the browser.
+const client = { lang, hero: t.hero, comandera: t.comandera, highlights: t.highlights, kitchen: t.kitchen, demo: t.demo };
 
 // What Google reads about the business: a local business in Valencia with its phones and services.
 const schema = {
@@ -33,29 +35,24 @@ const schema = {
         { '@type': 'Country', name: 'España' },
       ],
       contactPoint: [
-        { '@type': 'ContactPoint', telephone: '+34633748236', contactType: 'technical support', areaServed: 'ES', availableLanguage: ['es'] },
-        { '@type': 'ContactPoint', telephone: '+34633088505', contactType: 'sales', areaServed: 'ES', availableLanguage: ['es'] },
+        { '@type': 'ContactPoint', telephone: '+34633748236', contactType: 'technical support', areaServed: 'ES', availableLanguage: ['es', 'ca', 'en'] },
+        { '@type': 'ContactPoint', telephone: '+34633088505', contactType: 'sales', areaServed: 'ES', availableLanguage: ['es', 'ca', 'en'] },
       ],
       knowsAbout: ['Software TPV', 'TPV para hostelería', 'Comanderas Android', 'Monitor de cocina', 'Carta digital', 'Cajones de cobro automático', 'Cashlogy', 'Glory CashInfinity', 'Servicio técnico TPV'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Soluciones TPV',
-        itemListElement: [
-          'Software TPV para hostelería y comercio',
-          'Comanderas Android',
-          'Monitor de cocina',
-          'Cajones de cobro automático Cashlogy y Glory',
-          'Instalación, formación y servicio técnico de TPV',
-        ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, areaServed: 'Valencia' } })),
+        itemListElement: t.meta.services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, areaServed: 'Valencia' } })),
       },
     },
-    { '@type': 'WebSite', '@id': `${site.href}#web`, url: site.href, name: 'SERVIHOST TPV', inLanguage: 'es-ES', publisher: { '@id': `${site.href}#empresa` } },
+    { '@type': 'WebSite', '@id': `${site.href}#web`, url: site.href, name: 'SERVIHOST TPV', inLanguage: ['es-ES', 'ca-ES', 'en'], publisher: { '@id': `${site.href}#empresa` } },
+    { '@type': 'WebPage', '@id': `${canonical}#pagina`, url: canonical, name: title, description, inLanguage: HTML_LANG[lang], isPartOf: { '@id': `${site.href}#web` }, about: { '@id': `${site.href}#empresa` } },
   ],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,9 +60,12 @@ const schema = {
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
     <meta name="geo.region" content="ES-V" />
     <meta name="geo.placename" content="Valencia" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -74,7 +74,7 @@ const schema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SERVIHOST TPV: Cobra. Comanda. Controla. Software TPV para hostelería y comercio en Valencia" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -89,12 +89,34 @@ const schema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {lang === 'es' && (
+      <script is:inline>
+        // First visit to the Spanish home: send Valencian/Catalan browsers to /va/ and any other non-Spanish one to /en/.
+        // A choice made in the language menu (localStorage) always wins; search engines are never redirected.
+        (function () {
+          try {
+            if (localStorage.getItem('lang') || /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+            var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
+            // The first of the visitor's languages that the site speaks decides; none of them means English.
+            var to = '/en/';
+            for (var i = 0; i < list.length; i++) {
+              var l = String(list[i]).toLowerCase().slice(0, 2);
+              if (l === 'ca' || l === 'va') { to = '/va/'; break; }
+              if (l === 'es' || l === 'gl' || l === 'eu') { to = null; break; }
+              if (l === 'en') break;
+            }
+            if (to) location.replace(to + location.search + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-black">Saltar al contenido</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-black">{t.meta.skip}</a>
     <div class="top-veil" aria-hidden="true"></div>
     <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
     <slot />
+    <script type="application/json" id="i18n-client" set:html={JSON.stringify(client)} />
     <script>
       import Lenis from 'lenis';
       import { gsap } from 'gsap';

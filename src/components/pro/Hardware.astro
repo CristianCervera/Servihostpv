@@ -4,33 +4,37 @@ import titan from '../../assets/titan.jpg';
 import forza from '../../assets/forza.jpg';
 import dibal from '../../assets/dibal.jpg';
 import impresora from '../../assets/impresora.jpg';
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const hw = t.hardware;
+const tl = hw.tiles;
 ---
 
 <section id="hardware" class="light pb-[clamp(100px,12vw,160px)]" aria-labelledby="hw-title">
   <div class="wrap">
-    <span class="chip glass" data-rise>Hardware</span>
-    <h2 id="hw-title" class="mt-4 max-w-[14ch] text-title" data-rise>Hardware a la <span class="grad">altura.</span></h2>
+    <span class="chip glass" data-rise>{hw.chip}</span>
+    <h2 id="hw-title" class="mt-4 max-w-[14ch] text-title" data-rise>{hw.title[0]} <span class="grad">{hw.title[1]}</span></h2>
     <p class="mt-5 max-w-[44ch] text-lead text-grey-2" data-rise style="--i:1">
-      Trabajamos con las marcas líderes del punto de venta: SAM4S, filial de Samsung, Dibal y Honeywell.
+      {hw.lead}
     </p>
   </div>
 
   <div class="bento wrap-wide mt-12 md:mt-16">
     <article class="tile t-titan" data-rise>
-      <div class="tile-copy"><h3>SAM4S Titan 360</h3><p>Elegante, fiable y con acceso fácil a sus componentes para el punto de venta más exigente.</p></div>
-      <Image src={titan} alt="Terminal táctil SAM4S Titan 360 en blanco" widths={[400, 800]} sizes="(min-width: 900px) 40vw, 90vw" class="tile-img" loading="lazy" />
+      <div class="tile-copy"><h3>{tl[0][0]}</h3><p>{tl[0][1]}</p></div>
+      <Image src={titan} alt={tl[0][2]} widths={[400, 800]} sizes="(min-width: 900px) 40vw, 90vw" class="tile-img" loading="lazy" />
     </article>
     <article class="tile t-forza" data-rise style="--i:1">
-      <div class="tile-copy"><h3>SAM4S Forza</h3><p>Diseño y velocidad de servicio, con impresora integrada en la base.</p></div>
-      <Image src={forza} alt="Terminal SAM4S Forza con impresora térmica" widths={[400, 700]} sizes="(min-width: 900px) 30vw, 90vw" class="tile-img" loading="lazy" />
+      <div class="tile-copy"><h3>{tl[1][0]}</h3><p>{tl[1][1]}</p></div>
+      <Image src={forza} alt={tl[1][2]} widths={[400, 700]} sizes="(min-width: 900px) 30vw, 90vw" class="tile-img" loading="lazy" />
     </article>
     <article class="tile t-print" data-rise style="--i:2">
-      <div class="tile-copy"><h3>Impresoras SAM4S</h3><p>Térmicas, triple interfaz y bonitas en la barra.</p></div>
-      <Image src={impresora} alt="Impresora térmica de tickets SAM4S" widths={[400]} sizes="(min-width: 900px) 25vw, 90vw" class="tile-img" loading="lazy" />
+      <div class="tile-copy"><h3>{tl[2][0]}</h3><p>{tl[2][1]}</p></div>
+      <Image src={impresora} alt={tl[2][2]} widths={[400]} sizes="(min-width: 900px) 25vw, 90vw" class="tile-img" loading="lazy" />
     </article>
     <article class="tile t-dibal !bg-[#f0f0f0]" data-rise style="--i:1">
-      <div class="tile-copy"><h3>Dibal y Honeywell</h3><p>Balanzas de pesaje y etiquetado desde 1985, y lectores de códigos de barras de referencia.</p></div>
-      <Image src={dibal} alt="Balanzas táctiles Dibal y lector de códigos de barras Honeywell" widths={[500, 900]} sizes="(min-width: 900px) 45vw, 90vw" class="tile-img" loading="lazy" />
+      <div class="tile-copy"><h3>{tl[3][0]}</h3><p>{tl[3][1]}</p></div>
+      <Image src={dibal} alt={tl[3][2]} widths={[500, 900]} sizes="(min-width: 900px) 45vw, 90vw" class="tile-img" loading="lazy" />
     </article>
   </div>
 </section>

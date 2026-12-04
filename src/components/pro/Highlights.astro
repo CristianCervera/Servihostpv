@@ -2,47 +2,52 @@
 import { Image } from 'astro:assets';
 import cashlogy from '../../assets/cashlogy.jpg';
 import sirena from '../../assets/la-sirena.jpg';
+import { useT, money } from '../../i18n/ui';
+const { lang, t } = useT(Astro.url);
+const h = t.highlights;
+const sl = h.slides;
+const label = (i: number) => `${i} ${h.of} 5`;
 ---
 
 <section class="pt-[clamp(80px,10vw,140px)]" aria-labelledby="hl-title">
   <div class="wrap-wide flex items-end justify-between gap-6">
-    <h2 id="hl-title" class="text-title" data-rise>Lo más <span class="grad">destacado.</span></h2>
+    <h2 id="hl-title" class="text-title" data-rise>{h.title[0]} <span class="grad">{h.title[1]}</span></h2>
   </div>
 
-  <div class="hl-track mt-10 md:mt-14" data-hl tabindex="0" aria-label="Lo más destacado, carrusel">
+  <div class="hl-track mt-10 md:mt-14" data-hl tabindex="0" aria-label={h.aria}>
     <!-- 1. Comanderas -->
-    <article class="hl-card glass" aria-roledescription="diapositiva" aria-label="1 de 5">
-      <p class="hl-copy"><strong>Comanderas Android.</strong> La comanda llega a cocina antes de que el camarero vuelva a la barra.</p>
+    <article class="hl-card glass" aria-roledescription={h.slide} aria-label={label(1)}>
+      <p class="hl-copy"><strong>{sl[0][0]}</strong> {sl[0][1]}</p>
       <div class="hl-phone" aria-hidden="true">
         <div class="hl-phone-screen">
-          <div class="flex justify-between bg-[#111] px-4 py-3 text-[13px] text-white"><span class="font-semibold">Mesa 12 · Salón</span><span>14:05</span></div>
+          <div class="flex justify-between bg-[#111] px-4 py-3 text-[13px] text-white"><span class="font-semibold">{h.phoneTable}</span><span>14:05</span></div>
           <div class="space-y-2 p-3 text-[14px] text-[#111]">
-            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>2 × Esgarraet</span><span>15,00 €</span></div>
-            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>1 × Paella valenciana</span><span>14,00 €</span></div>
-            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>3 × Caña</span><span>6,60 €</span></div>
-            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>1 × Horchata</span><span>2,80 €</span></div>
-            <div class="mt-3 rounded-xl bg-red py-3 text-center font-semibold text-white">Enviar · 38,40 €</div>
+            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>2 × Esgarraet</span><span>{money(lang, 15)}</span></div>
+            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>1 × Paella valenciana</span><span>{money(lang, 14)}</span></div>
+            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>3 × Caña</span><span>{money(lang, 6.6)}</span></div>
+            <div class="flex justify-between rounded-xl bg-white px-3 py-3"><span>1 × Horchata</span><span>{money(lang, 2.8)}</span></div>
+            <div class="mt-3 rounded-xl bg-red py-3 text-center font-semibold text-white">{h.send} · {money(lang, 38.4)}</div>
           </div>
         </div>
       </div>
     </article>
 
     <!-- 2. Cajón -->
-    <article class="hl-card hl-white" aria-roledescription="diapositiva" aria-label="2 de 5">
-      <p class="hl-copy"><strong>Cajón de cobro automático.</strong> La caja cuadra sola y se cierra en menos de 2 minutos.</p>
-      <Image src={cashlogy} alt="Cajón de cobro automático Cashlogy POS 1500" widths={[500, 800]} sizes="(min-width: 768px) 50vw, 80vw" class="hl-product" loading="lazy" />
+    <article class="hl-card hl-white" aria-roledescription={h.slide} aria-label={label(2)}>
+      <p class="hl-copy"><strong>{sl[1][0]}</strong> {sl[1][1]}</p>
+      <Image src={cashlogy} alt={h.cashAlt} widths={[500, 800]} sizes="(min-width: 768px) 50vw, 80vw" class="hl-product" loading="lazy" />
     </article>
 
     <!-- 3. Instalaciones -->
-    <article class="hl-card hl-photo" aria-roledescription="diapositiva" aria-label="3 de 5">
-      <Image src={sirena} alt="Barra del Restaurante La Sirena con su TPV y su cajón Cashlogy" widths={[800, 1400]} sizes="(min-width: 768px) 80vw, 90vw" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+    <article class="hl-card hl-photo" aria-roledescription={h.slide} aria-label={label(3)}>
+      <Image src={sirena} alt={h.sirenaAlt} widths={[800, 1400]} sizes="(min-width: 768px) 80vw, 90vw" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
       <div class="hl-scrim" aria-hidden="true"></div>
-      <p class="hl-copy relative"><strong>Más de 15 años montando barras.</strong> Como la del Restaurante La Sirena: TPV y Cashlogy instalados por nosotros.</p>
+      <p class="hl-copy relative"><strong>{sl[2][0]}</strong> {sl[2][1]}</p>
     </article>
 
     <!-- 4. Delivery -->
-    <article class="hl-card glass" aria-roledescription="diapositiva" aria-label="4 de 5">
-      <p class="hl-copy"><strong>Delivery dentro del TPV.</strong> Los pedidos de Glovo, Uber Eats y Deliveroo entran solos, sin errores ni penalizaciones.</p>
+    <article class="hl-card glass" aria-roledescription={h.slide} aria-label={label(4)}>
+      <p class="hl-copy"><strong>{sl[3][0]}</strong> {sl[3][1]}</p>
       <div class="hl-discs" aria-hidden="true">
         <span class="disc bg-white text-ink shadow-[0_12px_30px_-14px_rgba(40,30,80,0.35)]">Glovo</span>
         <span class="disc bg-ink text-white">Uber Eats</span>
@@ -51,27 +56,27 @@ import sirena from '../../assets/la-sirena.jpg';
     </article>
 
     <!-- 5. Nube -->
-    <article class="hl-card glass" aria-roledescription="diapositiva" aria-label="5 de 5">
-      <p class="hl-copy"><strong>Copia en la nube cada 20 segundos.</strong> Y si se cae internet, el TPV sigue cobrando.</p>
+    <article class="hl-card glass" aria-roledescription={h.slide} aria-label={label(5)}>
+      <p class="hl-copy"><strong>{sl[4][0]}</strong> {sl[4][1]}</p>
       <div class="hl-ring" aria-hidden="true">
         <svg viewBox="0 0 200 200" class="h-full w-full -rotate-90">
           <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(20,21,26,0.08)" stroke-width="14" />
           <circle cx="100" cy="100" r="88" fill="none" stroke="#e8352a" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" class="ring-arc" />
         </svg>
         <div class="absolute inset-0 grid place-items-center text-center">
-          <div><div class="text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums" data-ring-n>20</div><div class="mx-auto mt-1 max-w-[13ch] text-[clamp(0.875rem,1.6vw,1.0625rem)] leading-[1.25] text-grey">segundos para la próxima copia</div></div>
+          <div><div class="text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums" data-ring-n>20</div><div class="mx-auto mt-1 max-w-[13ch] text-[clamp(0.875rem,1.6vw,1.0625rem)] leading-[1.25] text-grey">{h.ring}</div></div>
         </div>
       </div>
     </article>
   </div>
 
   <div class="mt-8 flex items-center justify-center gap-4">
-    <div class="dots glass flex items-center gap-3 rounded-full px-5 py-[18px]" role="tablist" aria-label="Elegir diapositiva">
+    <div class="dots glass flex items-center gap-3 rounded-full px-5 py-[18px]" role="tablist" aria-label={h.dotsAria}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <button type="button" role="tab" class="dot" data-dot={i} aria-label={`Diapositiva ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'}><span class="dot-fill"></span></button>
+        <button type="button" role="tab" class="dot" data-dot={i} aria-label={`${h.dot} ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'}><span class="dot-fill"></span></button>
       ))}
     </div>
-    <button type="button" class="glass grid h-14 w-14 place-items-center rounded-full text-ink" data-hl-toggle aria-label="Pausar">
+    <button type="button" class="glass grid h-14 w-14 place-items-center rounded-full text-ink" data-hl-toggle aria-label={h.pause}>
       <svg data-icon-pause width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect width="4" height="16" rx="1" fill="currentColor" /><rect x="10" width="4" height="16" rx="1" fill="currentColor" /></svg>
       <svg data-icon-play hidden width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 1 1.5Z" fill="currentColor" /></svg>
     </button>
@@ -120,6 +125,7 @@ import sirena from '../../assets/la-sirena.jpg';
 </style>
 
 <script>
+  import { L } from '../../i18n/client';
   const track = document.querySelector<HTMLElement>('[data-hl]');
   if (track) {
     const cards = [...track.querySelectorAll<HTMLElement>('.hl-card')];
@@ -157,7 +163,7 @@ import sirena from '../../assets/la-sirena.jpg';
     const setPlaying = (p: boolean) => {
       playing = p;
       dotsBox.classList.toggle('is-paused', !p);
-      toggle.setAttribute('aria-label', p ? 'Pausar' : 'Reproducir');
+      toggle.setAttribute('aria-label', p ? L.highlights.pause : L.highlights.play);
       toggle.querySelector('[data-icon-pause]')!.toggleAttribute('hidden', !p);
       toggle.querySelector('[data-icon-play]')!.toggleAttribute('hidden', p);
       schedule();

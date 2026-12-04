@@ -3,38 +3,22 @@ import { Image } from 'astro:assets';
 import cashlogy from '../../assets/cashlogy.jpg';
 import glory from '../../assets/glory-ci5.png';
 
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const cj = t.cajones;
 const models = [
-  {
-    id: 'cashlogy', name: 'Cashlogy 1500', img: cashlogy,
-    alt: 'Cajón de cobro automático Cashlogy POS 1500 de Azkoyen',
-    lead: 'El más vendido en calidad y precio, para negocios con movimiento de efectivo medio y alto.',
-    specs: [['Compatible', 'con cualquier TPV'], ['Configuración', 'atendido, desatendido o mixto'], ['Desde', '8 € al día']],
-  },
-  {
-    id: 'glory', name: 'Glory CI-5', img: glory,
-    alt: 'Cajón de cobro automático Glory CashInfinity CI-5',
-    lead: 'El cajón más pequeño del mercado, sin renunciar a velocidad ni fiabilidad.',
-    specs: [['Velocidad', '3 billetes por segundo'], ['Carga', 'hasta 40 billetes en fajo'], ['Desde', '8 € al día']],
-  },
+  { id: 'cashlogy', name: 'Cashlogy 1500', img: cashlogy, ...cj.models[0] },
+  { id: 'glory', name: 'Glory CI-5', img: glory, ...cj.models[1] },
 ];
-const modes = [
-  ['Atendido', 'El empleado controla el cajón.'],
-  ['Desatendido', 'El cliente paga directamente.'],
-  ['Mixto', 'El cliente mete las monedas y el empleado, los billetes.'],
-];
-const perks = [
-  'Cuadra siempre la caja: cambios exactos, sin descuadres.',
-  'Nadie toca dinero y comida a la vez.',
-  'Efectivo protegido de robos y hurtos.',
-  'Colas más cortas y empleados más libres.',
-];
+const modes = cj.modes;
+const perks = cj.perks;
 ---
 
 <section id="cajones" class="light pb-[clamp(100px,12vw,160px)] pt-[clamp(100px,12vw,160px)]" aria-labelledby="caj-title">
   <div class="wrap text-center">
-    <span class="chip glass" data-rise>Cobro automático</span>
-    <h2 id="caj-title" class="mt-4 text-title" data-rise>Cajón de cobro automático.</h2>
-    <p class="mx-auto mt-4 text-[clamp(1.5rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]" data-rise style="--i:1"><span class="grad">La caja cuadra sola.</span></p>
+    <span class="chip glass" data-rise>{cj.chip}</span>
+    <h2 id="caj-title" class="mt-4 text-title" data-rise>{cj.title}</h2>
+    <p class="mx-auto mt-4 text-[clamp(1.5rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]" data-rise style="--i:1"><span class="grad">{cj.sub}</span></p>
   </div>
 
   <div class="wrap-wide mt-12 md:mt-16">
@@ -45,7 +29,7 @@ const perks = [
     </div>
 
     <div class="mt-8 flex justify-center">
-      <div class="seg" role="tablist" aria-label="Modelo de cajón">
+      <div class="seg" role="tablist" aria-label={cj.segAria}>
         {models.map((m, i) => (
           <button type="button" role="tab" class="seg-btn" aria-selected={i === 0 ? 'true' : 'false'} data-model={m.id}>{m.name}</button>
         ))}
@@ -78,8 +62,8 @@ const perks = [
   </ul>
 
   <div class="wrap mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-    <a class="pill" href="#demo">Pedir información</a>
-    <a class="more" href="tel:+34633748236">Servicio técnico 633 748 236</a>
+    <a class="pill" href="#demo">{cj.info}</a>
+    <a class="more" href="tel:+34633748236">{cj.tech} 633 748 236</a>
   </div>
 </section>
 

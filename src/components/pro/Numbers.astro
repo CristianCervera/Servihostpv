@@ -1,19 +1,22 @@
 ---
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const txt = t.numbers.stats;
 const stats = [
-  { pre: '', n: 20, unit: ' s', text: 'entre copias de seguridad en la nube.' },
-  { pre: '', n: 3, unit: '', text: 'billetes por segundo con el cajón Glory CI-5.' },
-  { pre: '< ', n: 2, unit: ' min', text: 'para cerrar la caja al final del día.' },
-  { pre: '', n: 15, unit: '+', text: 'años instalando TPV en hostelería y comercio.' },
+  { pre: '', n: 20, unit: ' s', text: txt[0] },
+  { pre: '', n: 3, unit: '', text: txt[1] },
+  { pre: '< ', n: 2, unit: ' min', text: txt[2] },
+  { pre: '', n: 15, unit: '+', text: txt[3] },
 ];
 ---
 
 <section class="wrap pt-[clamp(100px,12vw,180px)]" aria-labelledby="num-title">
-  <h2 id="num-title" class="max-w-[16ch] text-title" data-rise>Rápido en todo lo que <span class="grad">importa.</span></h2>
+  <h2 id="num-title" class="max-w-[16ch] text-title" data-rise>{t.numbers.title[0]} <span class="grad">{t.numbers.title[1]}</span></h2>
   <dl class="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20">
     {stats.map((s, i) => (
       <div class="glass rounded-[36px] p-8 md:p-10" data-rise style={`--i:${i % 2}`}>
         <dt class="text-[clamp(3.5rem,7vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em] tabular-nums">
-          <span class="figure-red">{s.pre}</span><span data-count={s.n}>{s.n}</span><span class="figure-red">{s.unit}</span>
+          <span class="figure-red">{s.pre}</span><span data-countup={s.n}>{s.n}</span><span class="figure-red">{s.unit}</span>
         </dt>
         <dd class="mt-4 max-w-[24ch] text-lead text-grey">{s.text}</dd>
       </div>
@@ -23,14 +26,14 @@ const stats = [
 
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const els = document.querySelectorAll<HTMLElement>('[data-countup]');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const el = e.target as HTMLElement;
         io.unobserve(el);
-        const to = +el.dataset.count!;
+        const to = +el.dataset.countup!;
         const t0 = performance.now();
         const step = (t: number) => {
           const p = Math.min(1, (t - t0) / 1400);

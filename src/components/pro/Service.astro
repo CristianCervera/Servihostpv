@@ -1,32 +1,35 @@
 ---
 import { Image } from 'astro:assets';
 import sirena from '../../assets/la-sirena.jpg';
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const sv = t.service;
 ---
 
 <section class="service pt-[clamp(100px,12vw,180px)]" aria-labelledby="srv-title">
   <div class="wrap text-center">
-    <h2 id="srv-title" class="text-title" data-rise>Lo instalamos. <br /><span class="grad">Lo atendemos.</span></h2>
+    <h2 id="srv-title" class="text-title" data-rise>{sv.title[0]} <br /><span class="grad">{sv.title[1]}</span></h2>
   </div>
 
   <div class="srv-stage mt-12" data-srv>
     <figure class="srv-win" data-srv-win>
-      <Image src={sirena} alt="Barra del Restaurante La Sirena con su TPV táctil y el cajón Cashlogy, instalados por SERVIHOST" widths={[900, 1600, 2048]} sizes="100vw" class="srv-img h-full w-full object-cover" loading="lazy" />
-      <figcaption class="srv-cap">Restaurante La Sirena. TPV y cajón de cobro Cashlogy.</figcaption>
+      <Image src={sirena} alt={sv.alt} widths={[900, 1600, 2048]} sizes="100vw" class="srv-img h-full w-full object-cover" loading="lazy" />
+      <figcaption class="srv-cap">{sv.caption}</figcaption>
     </figure>
   </div>
 
   <div class="wrap mt-16 grid gap-4 md:mt-24 md:grid-cols-3">
     <div class="glass rounded-[28px] p-7" data-rise>
-      <h3 class="text-[24px] tracking-[-0.02em]">Servicio técnico oficial.</h3>
-      <p class="mt-3 text-grey">De GLOP, BDP y Firesoft. Resolvemos incidencias en persona o en remoto, con respuesta en tiempo récord.</p>
+      <h3 class="text-[24px] tracking-[-0.02em]">{sv.cards[0][0]}</h3>
+      <p class="mt-3 text-grey">{sv.cards[0][1]}</p>
     </div>
     <div class="glass rounded-[28px] p-7" data-rise style="--i:1">
-      <h3 class="text-[24px] tracking-[-0.02em]">Instalación y formación.</h3>
-      <p class="mt-3 text-grey">Montamos los equipos y enseñamos a tu equipo a usarlos. Copias de seguridad cada 20 segundos desde el primer día.</p>
+      <h3 class="text-[24px] tracking-[-0.02em]">{sv.cards[1][0]}</h3>
+      <p class="mt-3 text-grey">{sv.cards[1][1]}</p>
     </div>
     <div class="glass rounded-[28px] p-7" data-rise style="--i:2">
-      <h3 class="text-[24px] tracking-[-0.02em]">Sin sorpresas.</h3>
-      <p class="mt-3 text-grey">Te proponemos solo lo que tu negocio necesita y te avisamos de pagos, facturas y actualizaciones.</p>
+      <h3 class="text-[24px] tracking-[-0.02em]">{sv.cards[2][0]}</h3>
+      <p class="mt-3 text-grey">{sv.cards[2][1]}</p>
     </div>
   </div>
 </section>

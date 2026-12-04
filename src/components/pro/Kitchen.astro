@@ -1,33 +1,36 @@
 ---
 // The kitchen display, live: timers tick from page load and "Listo" clears a ticket.
+import { useT, fill } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const k = t.kitchen;
 const orders = [
-  { n: 21, where: 'Terraza · Mesa 2', start: 742, lines: ['2 Paella valenciana', '1 All i pebre'] },
-  { n: 22, where: 'Barra · 3', start: 492, lines: ['2 Bravas', '1 Puntilla', '1 Ensaladilla'] },
-  { n: 23, where: 'Salón · Mesa 7', start: 361, lines: ['1 Arroz a banda', '1 Sepia', 'Sin gluten'] },
-  { n: 24, where: 'Para llevar', start: 245, lines: ['3 Bocadillo brascada', '1 Chivito'] },
-  { n: 25, where: 'Glovo · R-8841', start: 188, lines: ['2 Fideuà', '1 Calamar'] },
-  { n: 26, where: 'Terraza · Mesa 9', start: 96, lines: ['1 Titaina', '2 Esgarraet'] },
-  { n: 27, where: 'Terraza · Mesa 4', start: 14, lines: ['1 Clóchinas', '1 Esgarraet', '1 Paella valenciana'] },
-  { n: 28, where: 'Salón · Mesa 1', start: 3, lines: ['1 Senyoret', '1 Meloso de pato'] },
+  { n: 21, where: k.where[0], start: 742, lines: ['2 Paella valenciana', '1 All i pebre'] },
+  { n: 22, where: k.where[1], start: 492, lines: ['2 Bravas', '1 Puntilla', '1 Ensaladilla'] },
+  { n: 23, where: k.where[2], start: 361, lines: ['1 Arroz a banda', '1 Sepia', k.glutenFree] },
+  { n: 24, where: k.where[3], start: 245, lines: ['3 Bocadillo brascada', '1 Chivito'] },
+  { n: 25, where: k.where[4], start: 188, lines: ['2 Fideuà', '1 Calamar'] },
+  { n: 26, where: k.where[5], start: 96, lines: ['1 Titaina', '2 Esgarraet'] },
+  { n: 27, where: k.where[6], start: 14, lines: ['1 Clóchinas', '1 Esgarraet', '1 Paella valenciana'] },
+  { n: 28, where: k.where[7], start: 3, lines: ['1 Senyoret', '1 Meloso de pato'] },
 ];
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 ---
 
 <section id="cocina" class="kitchen relative mt-[clamp(100px,12vw,180px)]" aria-labelledby="kitchen-title">
   <div class="wrap text-center">
-    <h2 id="kitchen-title" class="text-title" data-rise>Monitor de <span class="grad">cocina.</span></h2>
+    <h2 id="kitchen-title" class="text-title" data-rise>{k.title[0]} <span class="grad">{k.title[1]}</span></h2>
     <p class="mx-auto mt-4 max-w-[34ch] text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-grey" data-rise style="--i:1">
-      Adiós a las comandas de papel.
+      {k.sub}
     </p>
   </div>
 
   <div class="kitchen-stage" data-kitchen>
     <div class="kwin" data-kwin>
-      <div class="kd" role="region" aria-label="Monitor de cocina de prueba: pulsa Listo para despachar un pedido">
+      <div class="kd" role="region" aria-label={k.aria}>
         <div class="kd-top">
-          <span class="font-semibold text-white">Cocina caliente</span>
-          <span><span data-k-pending>{orders.length}</span> en marcha · <span data-k-done>0</span> listos</span>
-          <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#30d158]"></span>En línea</span>
+          <span class="font-semibold text-white">{k.station}</span>
+          <span><span data-k-pending>{orders.length}</span> {k.pending} · <span data-k-done>0</span> {k.done}</span>
+          <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[#30d158]"></span>{k.online}</span>
         </div>
         <ul class="kd-grid" data-k-grid>
           {orders.map((o) => (
@@ -35,7 +38,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
               <div class="kd-head"><span>#{o.n}</span><span class="tabular-nums" data-t>{mmss(o.start)}</span></div>
               <div class="kd-where">{o.where}</div>
               <ul class="kd-lines">{o.lines.map((l) => <li>{l}</li>)}</ul>
-              <button type="button" class="kd-ready" aria-label={`Marcar pedido ${o.n} como listo`}>Listo</button>
+              <button type="button" class="kd-ready" aria-label={fill(k.markReady, { n: o.n })}>{k.ready}</button>
             </li>
           ))}
         </ul>
@@ -44,9 +47,9 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
   </div>
 
   <div class="wrap mt-16 grid gap-4 md:mt-20 md:grid-cols-3">
-    <div class="glass rounded-[28px] p-7" data-rise><h3 class="text-[21px] tracking-[-0.02em]">Cada pedido, con su tiempo.</h3><p class="mt-2 text-grey">El color cambia a ámbar y a rojo según espera, para servir los platos sincronizados.</p></div>
-    <div class="glass rounded-[28px] p-7" data-rise style="--i:1"><h3 class="text-[21px] tracking-[-0.02em]">Avisos con sonido.</h3><p class="mt-2 text-grey">Gestión gráfica e intuitiva, con aviso sonoro en cada comanda nueva y modo para llevar.</p></div>
-    <div class="glass rounded-[28px] p-7" data-rise style="--i:2"><h3 class="text-[21px] tracking-[-0.02em]">Más limpio, sin papel.</h3><p class="mt-2 text-grey">Pantalla táctil que se limpia entera, sin tickets que se mojan ni se pierden.</p></div>
+    <div class="glass rounded-[28px] p-7" data-rise><h3 class="text-[21px] tracking-[-0.02em]">{k.features[0][0]}</h3><p class="mt-2 text-grey">{k.features[0][1]}</p></div>
+    <div class="glass rounded-[28px] p-7" data-rise style="--i:1"><h3 class="text-[21px] tracking-[-0.02em]">{k.features[1][0]}</h3><p class="mt-2 text-grey">{k.features[1][1]}</p></div>
+    <div class="glass rounded-[28px] p-7" data-rise style="--i:2"><h3 class="text-[21px] tracking-[-0.02em]">{k.features[2][0]}</h3><p class="mt-2 text-grey">{k.features[2][1]}</p></div>
   </div>
 </section>
 
@@ -84,6 +87,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
 </style>
 
 <script>
+  import { L } from '../../i18n/client';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
@@ -137,7 +141,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
         if (!grid.children.length) {
           const li = document.createElement('li');
           li.className = 'col-span-full grid place-items-center text-[#a1a1a6] text-lg';
-          li.textContent = 'Cocina al día. Ni un pedido pendiente.';
+          li.textContent = L.kitchen.allDone;
           grid.append(li);
         }
       }, 450);

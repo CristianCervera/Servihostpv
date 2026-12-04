@@ -1,36 +1,39 @@
 ---
+import { useT } from '../../i18n/ui';
+const { t } = useT(Astro.url);
+const d = t.demo;
 ---
 
 <section id="demo" class="wrap-wide pb-[clamp(60px,8vw,120px)] pt-[clamp(100px,12vw,180px)]" aria-labelledby="demo-title">
   <div class="demo-card">
   <div class="text-center">
-    <h2 id="demo-title" class="text-display leading-[0.95] tracking-[-0.05em]" data-rise>Pide tu demo.</h2>
+    <h2 id="demo-title" class="text-display leading-[0.95] tracking-[-0.05em]" data-rise>{d.title}</h2>
     <p class="mx-auto mt-6 max-w-[40ch] text-lead text-white/90" data-rise style="--i:1">
-      Vamos a tu local, vemos cómo trabajas y te proponemos el equipo justo.
+      {d.lead} {d.langs}
     </p>
   </div>
 
   <form class="mx-auto mt-14 grid max-w-[680px] gap-3 sm:grid-cols-2" data-contact novalidate data-rise style="--i:2">
-    <div><label class="flabel" for="f-name">Nombre</label><input id="f-name" name="nombre" class="field" autocomplete="name" required /></div>
-    <div><label class="flabel" for="f-tel">Teléfono</label><input id="f-tel" name="telefono" class="field" type="tel" inputmode="tel" autocomplete="tel" required /></div>
-    <div><label class="flabel" for="f-mail">Email (opcional)</label><input id="f-mail" name="email" class="field" type="email" autocomplete="email" /></div>
+    <div><label class="flabel" for="f-name">{d.name}</label><input id="f-name" name="nombre" class="field" autocomplete="name" required /></div>
+    <div><label class="flabel" for="f-tel">{d.phone}</label><input id="f-tel" name="telefono" class="field" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+    <div><label class="flabel" for="f-mail">{d.email}</label><input id="f-mail" name="email" class="field" type="email" autocomplete="email" /></div>
     <div>
-      <label class="flabel" for="f-biz">Tu negocio</label>
+      <label class="flabel" for="f-biz">{d.business}</label>
       <select id="f-biz" name="negocio" class="field">
-        <option>Bar o cafetería</option><option>Restaurante</option><option>Comida para llevar</option><option>Tienda o comercio</option><option>Hotel u ocio</option><option>Otro</option>
+        {d.options.map((o) => <option>{o}</option>)}
       </select>
     </div>
     <div class="sm:col-span-2 mt-4 flex flex-col items-center gap-3">
-      <button type="submit" class="pill pill-light !min-h-[56px] !px-10 !text-[18px]">Enviar solicitud</button>
+      <button type="submit" class="pill pill-light !min-h-[56px] !px-10 !text-[18px]">{d.submit}</button>
       <p class="min-h-[1.5rem] text-[15px] text-white/90" data-form-status role="status"></p>
     </div>
   </form>
   </div>
 
   <div class="mx-auto mt-6 grid max-w-[1200px] gap-4 text-center sm:grid-cols-3">
-    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">Servicio técnico</div><a class="more mt-1 justify-center text-[21px]" href="tel:+34633748236">633 748 236</a></div>
-    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">Comercial</div><a class="more mt-1 justify-center text-[21px]" href="tel:+34633088505">633 088 505</a></div>
-    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">Email</div><a class="more mt-1 justify-center text-[21px]" href="mailto:info@servihostpv.com">info@servihostpv.com</a></div>
+    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">{d.tech}</div><a class="more mt-1 justify-center text-[21px]" href="tel:+34633748236">633 748 236</a></div>
+    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">{d.sales}</div><a class="more mt-1 justify-center text-[21px]" href="tel:+34633088505">633 088 505</a></div>
+    <div class="glass rounded-[28px] p-6"><div class="text-[15px] text-grey">{d.emailLabel}</div><a class="more mt-1 justify-center text-[21px]" href="mailto:info@servihostpv.com">info@servihostpv.com</a></div>
   </div>
 </section>
 
@@ -52,6 +55,7 @@
 </style>
 
 <script>
+  import { L } from '../../i18n/client';
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   if (form) {
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
@@ -65,13 +69,15 @@
       nameEl.setAttribute('aria-invalid', String(!name));
       telEl.setAttribute('aria-invalid', String(!tel));
       if (!name || !tel) {
-        status.textContent = !name ? 'Escribe tu nombre para saber a quién llamar.' : 'Déjanos un teléfono para llamarte.';
+        status.textContent = !name ? L.demo.errName : L.demo.errPhone;
         (!name ? nameEl : telEl).focus();
         return;
       }
-      const body = `Hola, quiero una demo de TPV en mi local.\n\nNombre: ${name}\nTeléfono: ${tel}\nEmail: ${d.get('email') || '-'}\nNegocio: ${d.get('negocio')}\n`;
-      window.location.href = `mailto:info@servihostpv.com?subject=${encodeURIComponent('Demo de TPV para ' + name)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Abriendo tu correo con la solicitud lista para enviar.';
+      const [fN, fT, fE, fB, fL] = L.demo.fields;
+      const langName = { es: 'Español', va: 'Valencià', en: 'English' }[L.lang];
+      const body = `${L.demo.intro}\n\n${fN}: ${name}\n${fT}: ${tel}\n${fE}: ${d.get('email') || '-'}\n${fB}: ${d.get('negocio')}\n${fL}: ${langName}\n`;
+      window.location.href = `mailto:info@servihostpv.com?subject=${encodeURIComponent(L.demo.subject + ' ' + name)}&body=${encodeURIComponent(body)}`;
+      status.textContent = L.demo.opening;
     });
   }
 </script>
