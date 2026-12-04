@@ -1,0 +1,75 @@
+---
+// Success stories: real venues, what was installed and what it changed. Swipe on touch, arrows on desktop.
+import { Image } from 'astro:assets';
+import { useT } from '../../i18n/ui';
+import { CASES, ITEMS } from '../../i18n/cases';
+const { lang, t } = useT(Astro.url);
+const c = t.cases;
+---
+
+<section id="casos" class="pt-[clamp(100px,12vw,180px)]" aria-labelledby="cases-title">
+  <div class="wrap flex items-end justify-between gap-6">
+    <div class="min-w-0 flex-1">
+      <span class="chip glass" data-rise>{c.chip}</span>
+      <h2 id="cases-title" class="mt-4 max-w-[16ch] text-title" data-rise>{c.title[0]} <span class="grad">{c.title[1]}</span></h2>
+      <p class="mt-5 max-w-[44ch] text-lead text-grey" data-rise style="--i:1">{c.lead}</p>
+    </div>
+    <div class="hidden gap-3 md:flex">
+      <button type="button" class="cs-arrow glass" data-cs-prev aria-label={c.prev}>‹</button>
+      <button type="button" class="cs-arrow glass" data-cs-next aria-label={c.next}>›</button>
+    </div>
+  </div>
+
+  <ul class="cs-track mt-10 md:mt-14" data-cs tabindex="0" aria-label={c.aria}>
+    {CASES.map((k, i) => (
+      <li class="cs-card glass">
+        <Image src={k.img} alt={`${k.name}: ${k.kind[lang]}${k.place ? `, ${k.place}` : ''}`} widths={[420, 720]} sizes="(min-width: 768px) 380px, 82vw" class="cs-img" style={k.pos ? `object-position:${k.pos}` : undefined} loading={i < 3 ? 'eager' : 'lazy'} />
+        <div class="cs-body">
+          <p class="text-[14px] font-semibold text-grey">{k.kind[lang]}{k.place && ` · ${k.place}`}</p>
+          <h3 class="mt-1 text-[22px] font-extrabold leading-[1.15] tracking-[-0.02em]">{k.name}</h3>
+          <p class="mt-3 text-[16px] leading-[1.5] text-grey">{k.text[lang]}</p>
+          <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">{k.items.map((it) => <li class="cs-tag">{ITEMS[it][lang]}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <p class="wrap mt-8"><a class="more" href="https://www.instagram.com/servihost_tpv/" rel="noopener" target="_blank">{c.insta} · @servihost_tpv</a></p>
+</section>
+
+<style>
+  .cs-track {
+    display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    padding: 6px var(--m-wide) 24px; scroll-padding-inline: var(--m-wide);
+  }
+  .cs-track::-webkit-scrollbar { display: none; }
+  .cs-card { flex: none; width: min(380px, 82vw); display: flex; flex-direction: column; overflow: hidden; border-radius: 30px; scroll-snap-align: start; }
+  .cs-img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .cs-body { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+  .cs-tag { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(20, 21, 26, 0.08); font-size: 13px; font-weight: 600; }
+  .cs-arrow { width: 52px; height: 52px; border-radius: 50%; font-size: 28px; line-height: 1; color: var(--color-ink); transition: transform 140ms var(--ease-out), opacity 200ms; }
+  .cs-arrow:disabled { opacity: 0.35; }
+  .cs-arrow:active { transform: scale(0.94); }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-cs]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-cs-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-cs-next]');
+  if (track && prev && next) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = () => (track.querySelector<HTMLElement>('.cs-card')?.offsetWidth ?? 380) + 18;
+    const sync = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+    });
+    sync();
+  }
+</script>

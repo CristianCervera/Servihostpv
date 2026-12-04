@@ -210,6 +210,15 @@ const es = {
     title: ['Ya cobran con', 'SERVIHOST.'],
     lead: 'Bares, restaurantes, hoteles, tiendas y centros de ocio, de Valencia a Granada.',
   },
+  cases: {
+    chip: 'Casos de éxito',
+    title: ['Así trabajan', 'nuestros clientes.'],
+    lead: 'Locales reales, con lo que les instalamos y lo que ha cambiado en su día a día.',
+    aria: 'Casos de éxito, carrusel',
+    prev: 'Caso anterior',
+    next: 'Caso siguiente',
+    insta: 'Más instalaciones en Instagram',
+  },
   demo: {
     title: 'Pide tu demo.',
     lead: 'Vamos a tu local, vemos cómo trabajas y te proponemos el equipo justo.',
@@ -438,6 +447,15 @@ const va: Dict = {
     title: ['Ja cobren amb', 'SERVIHOST.'],
     lead: 'Bars, restaurants, hotels, botigues i centres d’oci, de València a Granada.',
   },
+  cases: {
+    chip: 'Casos d’èxit',
+    title: ['Així treballen', 'els nostres clients.'],
+    lead: 'Locals reals, amb el que els vam instal·lar i el que ha canviat en el seu dia a dia.',
+    aria: 'Casos d’èxit, carrusel',
+    prev: 'Cas anterior',
+    next: 'Cas següent',
+    insta: 'Més instal·lacions a Instagram',
+  },
   demo: {
     title: 'Demana la teua demo.',
     lead: 'Anem al teu local, veiem com treballes i et proposem l’equip just.',
@@ -663,6 +681,15 @@ const en: Dict = {
   clients: {
     title: ['Already taking payments with', 'SERVIHOST.'],
     lead: 'Bars, restaurants, hotels, shops and leisure venues, from Valencia to Granada.',
+  },
+  cases: {
+    chip: 'Success stories',
+    title: ['How our clients', 'work.'],
+    lead: 'Real venues, what we installed for them and what changed in their day-to-day.',
+    aria: 'Success stories carousel',
+    prev: 'Previous story',
+    next: 'Next story',
+    insta: 'More installations on Instagram',
   },
   demo: {
     title: 'Book your demo.',

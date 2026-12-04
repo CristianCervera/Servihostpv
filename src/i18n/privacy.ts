@@ -3,11 +3,11 @@
 // one preference in localStorage (the language), Google Fonts and Cloudflare hosting.
 import type { Lang } from './ui';
 
-// The owner's legal details. Fill these in: while any value starts with "[" the page shows it highlighted.
+// The owner's legal details, as published in the previous website's privacy policy. A value starting with "[" shows highlighted as pending.
 export const OWNER = {
-  name: '[Razón social]',
-  nif: '[NIF]',
-  address: '[Domicilio completo], Valencia',
+  name: 'TPV Servicios Informáticos y Hostelería, S.L.',
+  nif: 'B-052894750',
+  address: 'Av. de Portugal, 31, pta. 7, 46009 Valencia',
   email: 'info@servihostpv.com',
   phone: '633 748 236',
 };

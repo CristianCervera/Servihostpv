@@ -8,7 +8,7 @@ const { paths = PATHS } = Astro.props;
 const { lang, t } = useT(Astro.url);
 // Off the home, section links point back to the home's sections.
 const base = paths === PATHS ? '' : PATHS[lang];
-const hrefs = ['#comanda', '#cocina', '#cajones', '#hardware', '#clientes'].map((h) => base + h);
+const hrefs = ['#comanda', '#cocina', '#cajones', '#hardware', '#casos'].map((h) => base + h);
 const links = t.nav.links.map((label, i) => [label, hrefs[i]]);
 ---
 
