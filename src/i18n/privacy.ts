@@ -60,7 +60,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '6. Transferencias fuera del Espacio Económico Europeo', p: ['Cloudflare y Google son empresas de Estados Unidos y pueden tratar datos técnicos (como la dirección IP) fuera de la Unión Europea. Ambas están adheridas al Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea considera que ofrece un nivel de protección adecuado, y aplican además las cláusulas contractuales tipo aprobadas por la Comisión.'] },
       { h: '7. Cookies y almacenamiento local', p: [
         'Esta web no usa cookies, ni herramientas de analítica, ni publicidad.',
-        'Solo guarda en tu navegador (almacenamiento local) el idioma que eliges en el menú, para mostrarte la web en ese idioma la próxima vez. Es un dato técnico que no te identifica y que no sale de tu dispositivo. Puedes borrarlo cuando quieras desde la configuración de tu navegador.',
+        'Solo guarda en tu navegador (almacenamiento local) el idioma que eliges en el pie de página, si lo cambias, para mostrarte la web en ese idioma la próxima vez. Es un dato técnico que no te identifica y que no sale de tu dispositivo. Puedes borrarlo cuando quieras desde la configuración de tu navegador.',
       ] },
       { h: '8. Tus derechos', p: [
         'Puedes pedirnos en cualquier momento acceder a tus datos, rectificarlos o suprimirlos, oponerte a su tratamiento o limitarlo, y recibirlos en un formato que puedas llevarte a otro proveedor (portabilidad). Escríbenos a ' + mail + ' indicando qué derecho quieres ejercer. Si no podemos saber que eres tú, te pediremos que lo acredites.',
@@ -105,7 +105,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '6. Transferències fora de l’Espai Econòmic Europeu', p: ['Cloudflare i Google són empreses dels Estats Units i poden tractar dades tècniques (com l’adreça IP) fora de la Unió Europea. Totes dues estan adherides al Marc de Privacitat de Dades UE-EUA, que la Comissió Europea considera que oferix un nivell de protecció adequat, i apliquen a més les clàusules contractuals tipus aprovades per la Comissió.'] },
       { h: '7. Galetes i emmagatzematge local', p: [
         'Esta web no utilitza galetes, ni eines d’analítica, ni publicitat.',
-        'Només guarda en el teu navegador (emmagatzematge local) l’idioma que tries en el menú, per a mostrar-te la web en eixe idioma la pròxima vegada. És una dada tècnica que no t’identifica i que no ix del teu dispositiu. Pots esborrar-la quan vulgues des de la configuració del navegador.',
+        'Només guarda en el teu navegador (emmagatzematge local) l’idioma que tries al peu de pàgina, si el canvies, per a mostrar-te la web en eixe idioma la pròxima vegada. És una dada tècnica que no t’identifica i que no ix del teu dispositiu. Pots esborrar-la quan vulgues des de la configuració del navegador.',
       ] },
       { h: '8. Els teus drets', p: [
         'Pots demanar-nos en qualsevol moment accedir a les teues dades, rectificar-les o suprimir-les, oposar-te al seu tractament o limitar-lo, i rebre-les en un format que pugues portar a un altre proveïdor (portabilitat). Escriu-nos a ' + mail + ' indicant quin dret vols exercir. Si no podem saber que eres tu, et demanarem que ho acredites.',
@@ -150,7 +150,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '6. Transfers outside the European Economic Area', p: ['Cloudflare and Google are US companies and may process technical data (such as your IP address) outside the European Union. Both are certified under the EU-US Data Privacy Framework, which the European Commission considers to provide an adequate level of protection, and they also apply the standard contractual clauses approved by the Commission.'] },
       { h: '7. Cookies and local storage', p: [
         'This website does not use cookies, analytics tools or advertising.',
-        'It only stores in your browser (local storage) the language you choose in the menu, so it can show you the website in that language next time. It is a technical setting that does not identify you and never leaves your device. You can delete it at any time from your browser settings.',
+        'It only stores in your browser (local storage) the language you choose in the footer, if you change it, so it can show you the website in that language next time. It is a technical setting that does not identify you and never leaves your device. You can delete it at any time from your browser settings.',
       ] },
       { h: '8. Your rights', p: [
         'At any time you can ask us to give you access to your data, correct or erase it, object to or restrict its processing, and receive it in a format you can take to another provider (portability). Write to us at ' + mail + ' saying which right you want to exercise. If we cannot tell that it is you, we will ask you to prove your identity.',

@@ -1,10 +1,13 @@
 ---
-import { useT, PATHS } from '../../i18n/ui';
+import { useT, PATHS, LANGS, HTML_LANG, LANG_NAMES, type Lang } from '../../i18n/ui';
 import { PRIVACY_PATHS } from '../../i18n/privacy';
 interface Props {
   /** True on pages other than the home, so section links lead back to it. */
   away?: boolean;
+  /** This page's URL in each language, for the language links. */
+  paths?: Record<Lang, string>;
 }
+const paths = Astro.props.paths ?? PATHS;
 const { lang, t } = useT(Astro.url);
 const b = Astro.props.away ? PATHS[lang] : '';
 const f = t.footer;
@@ -33,6 +36,16 @@ const cols = f.cols.map(([title, labels], c) => ({ title, links: labels.map((l, 
     <div class="flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:justify-between">
       <p>{f.copyright}</p>
       <p><a class="hover:underline" href="mailto:info@servihostpv.com">info@servihostpv.com</a> · <a class="hover:underline" href="tel:+34633748236">633 748 236</a> · <a class="hover:underline" href="https://www.instagram.com/servihost_tpv/" rel="noopener" target="_blank">Instagram</a> · <a class="hover:underline" href="/v1" hreflang="es">{f.previous}</a></p>
+      <p class="flex gap-3" aria-label={t.nav.lang}>{LANGS.map((l) => l === lang ? <span class="font-bold text-ink">{LANG_NAMES[l].long}</span> : <a class="hover:underline" href={paths[l]} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} data-set-lang={l}>{LANG_NAMES[l].long}</a>)}</p>
     </div>
   </div>
 </footer>
+
+<script>
+  // Choosing a language here wins over the browser's language from now on.
+  document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('lang', a.dataset.setLang!); } catch {}
+    }),
+  );
+</script>

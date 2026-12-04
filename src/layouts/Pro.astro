@@ -97,27 +97,27 @@ const schema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    {isHome && lang === 'es' && (
-      <script is:inline>
-        // First visit to the Spanish home: send Valencian/Catalan browsers to /va/ and any other non-Spanish one to /en/.
-        // A choice made in the language menu (localStorage) always wins; search engines are never redirected.
-        (function () {
-          try {
-            if (localStorage.getItem('lang') || /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+    <script is:inline define:vars={{ current: lang, paths }}>
+      // Show the page in the browser's language: Valencian/Catalan -> va, Spanish (or Galician, Basque) -> es,
+      // English or anything else -> en. A language picked in the footer (localStorage) wins; search engines are never redirected.
+      (function () {
+        try {
+          if (/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return;
+          var want = localStorage.getItem('lang');
+          if (!paths[want]) {
+            want = 'en';
             var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
-            // The first of the visitor's languages that the site speaks decides; none of them means English.
-            var to = '/en/';
             for (var i = 0; i < list.length; i++) {
               var l = String(list[i]).toLowerCase().slice(0, 2);
-              if (l === 'ca' || l === 'va') { to = '/va/'; break; }
-              if (l === 'es' || l === 'gl' || l === 'eu') { to = null; break; }
+              if (l === 'ca' || l === 'va') { want = 'va'; break; }
+              if (l === 'es' || l === 'gl' || l === 'eu') { want = 'es'; break; }
               if (l === 'en') break;
             }
-            if (to) location.replace(to + location.search + location.hash);
-          } catch (e) {}
-        })();
-      </script>
-    )}
+          }
+          if (want !== current) location.replace(paths[want] + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-black">{t.meta.skip}</a>
