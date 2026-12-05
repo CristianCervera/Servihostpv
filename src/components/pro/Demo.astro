@@ -24,6 +24,8 @@ const d = t.demo;
       </select>
     </div>
     <input type="hidden" name="referencia" data-ref />
+    <!-- Trap for bots: hidden from people, ignored by the CRM if filled in. -->
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
     <p class="sm:col-span-2 text-center text-[15px] font-semibold text-white" data-ref-note hidden></p>
     <div class="sm:col-span-2 mt-4 flex flex-col items-center gap-3">
       <button type="submit" class="pill pill-light !min-h-[56px] !px-10 !text-[18px]" data-via="wa"><svg class="wa-ico" aria-hidden="true" viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path fill="#fff" d="M16.9 14.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>{d.submit}</button>
@@ -62,6 +64,28 @@ const d = t.demo;
 
 <script>
   import { L } from '../../i18n/client';
+  import { CRM_LEADS_URL } from '../../i18n/crm';
+
+  // Same order as the "Tu negocio" options and the CRM's business types.
+  const BUSINESS = ['bar', 'restaurant', 'takeaway', 'shop', 'hotel_leisure', 'other'];
+
+  /** Saves the request in the CRM in the background; WhatsApp/email opens regardless of the result. */
+  function saveLead(d: FormData, via: string, businessIndex: number) {
+    if (!CRM_LEADS_URL) return;
+    const payload = {
+      name: String(d.get('nombre') ?? '').trim(),
+      phone: String(d.get('telefono') ?? '').trim(),
+      email: String(d.get('email') ?? '').trim(),
+      businessType: BUSINESS[businessIndex],
+      reference: String(d.get('referencia') ?? '').trim() || undefined,
+      lang: L.lang,
+      page: location.pathname,
+      channel: via === 'mail' ? 'email' : 'whatsapp',
+      website: String(d.get('website') ?? ''),
+    };
+    fetch(CRM_LEADS_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
+      .catch(() => {});
+  }
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   if (form) {
     // "Quiero algo así" on a success story: remember which one and preselect the business type.
@@ -93,6 +117,7 @@ const d = t.demo;
         (!name ? nameEl : telEl).focus();
         return;
       }
+      saveLead(d, via, biz.selectedIndex);
       const [fN, fT, fE, fB, fL, fR] = L.demo.fields;
       const langName = { es: 'Español', va: 'Valencià', en: 'English' }[L.lang];
       const body = `${L.demo.intro}\n\n${fN}: ${name}\n${fT}: ${tel}\n${fE}: ${d.get('email') || '-'}\n${fB}: ${d.get('negocio')}\n${fL}: ${langName}\n${d.get('referencia') ? `${fR}: ${d.get('referencia')}\n` : ''}`;

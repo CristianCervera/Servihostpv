@@ -1,7 +1,9 @@
 // Privacy policy, in the three languages of the site. It describes what this website really does:
-// no cookies, no analytics, no form that sends data to a server (the demo form opens the visitor's own email),
-// one preference in localStorage (the language), Google Fonts and Cloudflare hosting.
+// no cookies, no analytics, one preference in localStorage (the language), Google Fonts and Cloudflare hosting.
+// The demo form opens WhatsApp or email; when PUBLIC_CRM_LEADS_URL is set at build time it also saves the
+// request in our CRM, and the texts below switch to say so.
 import type { Lang } from './ui';
+import { CRM_ENABLED as crm } from './crm';
 
 // The owner's legal details, as published in the previous website's privacy policy. A value starting with "[" shows highlighted as pending.
 export const OWNER = {
@@ -35,7 +37,9 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Quién es el responsable', p: ['El responsable del tratamiento de tus datos es el titular indicado arriba, que comercializa sus servicios con el nombre SERVIHOST TPV. Puedes escribirnos sobre cualquier asunto de privacidad a ' + mail + '.'] },
       { h: '2. Qué datos tratamos y de dónde salen', ul: [
-        '<strong>Solicitudes de demo e información.</strong> El formulario de esta web no envía nada a nuestros servidores: abre WhatsApp (o tu programa de correo, si lo eliges) con un mensaje preparado. Solo recibimos tus datos si decides enviar ese mensaje. Normalmente son tu nombre, tu teléfono, tu email y el tipo de negocio.',
+        (crm
+          ? '<strong>Solicitudes de demo e información.</strong> Cuando envías el formulario de esta web guardamos tu solicitud en nuestro sistema de gestión de clientes, para poder llamarte aunque no llegues a enviar el mensaje, y se abre WhatsApp (o tu programa de correo, si lo eliges) con un mensaje preparado. Los datos son los que escribes en el formulario (tu nombre, tu teléfono, tu email y el tipo de negocio), el idioma y la página desde la que nos escribes y, si llegas desde uno de nuestros casos de éxito, cuál.'
+          : '<strong>Solicitudes de demo e información.</strong> El formulario de esta web no envía nada a nuestros servidores: abre WhatsApp (o tu programa de correo, si lo eliges) con un mensaje preparado. Solo recibimos tus datos si decides enviar ese mensaje. Normalmente son tu nombre, tu teléfono, tu email y el tipo de negocio.'),
         '<strong>Llamadas, correos y WhatsApp.</strong> Los datos que nos des al contactarnos: nombre, teléfono, email, nombre del establecimiento y lo que nos cuentes sobre tu consulta.',
         '<strong>Datos técnicos de la visita.</strong> Como cualquier web, el servidor que la aloja recibe tu dirección IP, el navegador y la página que pides, para poder enviártela y protegerla de ataques. No los usamos para identificarte ni para hacer perfiles.',
       ] },
@@ -52,7 +56,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '5. Con quién los compartimos', p: [
         'No vendemos ni cedemos tus datos. Solo acceden a ellos proveedores que nos prestan un servicio y que tratan los datos siguiendo nuestras instrucciones:',
       ], ul: [
-        '<strong>Cloudflare, Inc.</strong>, que aloja y sirve esta web.',
+        crm ? '<strong>Cloudflare, Inc.</strong>, que aloja y sirve esta web y nuestro sistema de gestión de clientes.' : '<strong>Cloudflare, Inc.</strong>, que aloja y sirve esta web.',
         '<strong>Google</strong>, que sirve la tipografía de la web (Google Fonts). Para enviártela, tu navegador se conecta a sus servidores y les comunica tu dirección IP.',
         'Nuestro proveedor de correo electrónico, si nos escribes por email, y <strong>WhatsApp Ireland Limited</strong> (Meta), si nos escribes por WhatsApp.',
         'Si te haces cliente, el fabricante del software o del equipo contratado cuando sea necesario para darte soporte, y las administraciones públicas cuando la ley lo exija.',
@@ -80,7 +84,9 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Qui és el responsable', p: ['El responsable del tractament de les teues dades és el titular indicat més amunt, que comercialitza els seus servicis amb el nom SERVIHOST TPV. Pots escriure’ns sobre qualsevol assumpte de privacitat a ' + mail + '.'] },
       { h: '2. Quines dades tractem i d’on ixen', ul: [
-        '<strong>Sol·licituds de demo i d’informació.</strong> El formulari d’esta web no envia res als nostres servidors: obri WhatsApp (o el teu programa de correu, si el tries) amb un missatge preparat. Només rebem les teues dades si decidixes enviar eixe missatge. Normalment són el teu nom, el teu telèfon, el teu correu i el tipus de negoci.',
+        (crm
+          ? '<strong>Sol·licituds de demo i d’informació.</strong> Quan envies el formulari d’esta web guardem la teua sol·licitud en el nostre sistema de gestió de clients, per a poder telefonar-te encara que no arribes a enviar el missatge, i s’obri WhatsApp (o el teu programa de correu, si el tries) amb un missatge preparat. Les dades són les que escrius en el formulari (el teu nom, el teu telèfon, el teu correu i el tipus de negoci), l’idioma i la pàgina des de la qual ens escrius i, si arribes des d’un dels nostres casos d’èxit, quin.'
+          : '<strong>Sol·licituds de demo i d’informació.</strong> El formulari d’esta web no envia res als nostres servidors: obri WhatsApp (o el teu programa de correu, si el tries) amb un missatge preparat. Només rebem les teues dades si decidixes enviar eixe missatge. Normalment són el teu nom, el teu telèfon, el teu correu i el tipus de negoci.'),
         '<strong>Telefonades, correus i WhatsApp.</strong> Les dades que ens dones quan contactes amb nosaltres: nom, telèfon, correu, nom de l’establiment i el que ens contes sobre la teua consulta.',
         '<strong>Dades tècniques de la visita.</strong> Com qualsevol web, el servidor que l’allotja rep la teua adreça IP, el navegador i la pàgina que demanes, per a poder enviar-te-la i protegir-la d’atacs. No les utilitzem per a identificar-te ni per a fer perfils.',
       ] },
@@ -97,7 +103,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '5. Amb qui les compartim', p: [
         'No venem ni cedim les teues dades. Només hi accedixen proveïdors que ens presten un servici i que tracten les dades seguint les nostres instruccions:',
       ], ul: [
-        '<strong>Cloudflare, Inc.</strong>, que allotja i servix esta web.',
+        crm ? '<strong>Cloudflare, Inc.</strong>, que allotja i servix esta web i el nostre sistema de gestió de clients.' : '<strong>Cloudflare, Inc.</strong>, que allotja i servix esta web.',
         '<strong>Google</strong>, que servix la tipografia de la web (Google Fonts). Per a enviar-te-la, el teu navegador es connecta als seus servidors i els comunica la teua adreça IP.',
         'El nostre proveïdor de correu electrònic, si ens escrius per correu, i <strong>WhatsApp Ireland Limited</strong> (Meta), si ens escrius per WhatsApp.',
         'Si et fas client, el fabricant del programari o de l’equip contractat quan siga necessari per a donar-te suport, i les administracions públiques quan la llei ho exigisca.',
@@ -125,7 +131,9 @@ export const privacy: Record<Lang, Doc> = {
     sections: [
       { h: '1. Who is responsible', p: ['The controller of your data is the owner shown above, which trades as SERVIHOST TPV. You can write to us about any privacy matter at ' + mail + '.'] },
       { h: '2. What data we process and where it comes from', ul: [
-        '<strong>Demo and information requests.</strong> The form on this website does not send anything to our servers: it opens WhatsApp (or your email app, if you choose) with a message ready to send. We only receive your data if you choose to send that message. It is usually your name, phone number, email and type of business.',
+        (crm
+          ? '<strong>Demo and information requests.</strong> When you send the form on this website we save your request in our customer management system, so we can call you even if you do not end up sending the message, and WhatsApp (or your email app, if you choose) opens with a message ready to send. The data is what you type in the form (your name, phone number, email and type of business), the language and page you write from and, if you come from one of our success stories, which one.'
+          : '<strong>Demo and information requests.</strong> The form on this website does not send anything to our servers: it opens WhatsApp (or your email app, if you choose) with a message ready to send. We only receive your data if you choose to send that message. It is usually your name, phone number, email and type of business.'),
         '<strong>Calls, emails and WhatsApp.</strong> The data you give us when you contact us: name, phone number, email, the name of your venue and what you tell us about your enquiry.',
         '<strong>Technical data from your visit.</strong> Like any website, the server that hosts it receives your IP address, browser and the page you request, so that it can send it to you and protect it from attacks. We do not use this data to identify you or build profiles.',
       ] },
@@ -142,7 +150,7 @@ export const privacy: Record<Lang, Doc> = {
       { h: '5. Who we share it with', p: [
         'We do not sell or give away your data. It is only accessed by providers that supply a service to us and process the data on our instructions:',
       ], ul: [
-        '<strong>Cloudflare, Inc.</strong>, which hosts and serves this website.',
+        crm ? '<strong>Cloudflare, Inc.</strong>, which hosts and serves this website and our customer management system.' : '<strong>Cloudflare, Inc.</strong>, which hosts and serves this website.',
         '<strong>Google</strong>, which serves the website’s typeface (Google Fonts). To deliver it, your browser connects to Google’s servers and shares your IP address with them.',
         'Our email provider, if you email us, and <strong>WhatsApp Ireland Limited</strong> (Meta), if you message us on WhatsApp.',
         'If you become a client, the maker of the software or equipment you hire when needed to support you, and public authorities when the law requires it.',
